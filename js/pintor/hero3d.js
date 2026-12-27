@@ -3,13 +3,14 @@
 import * as T from 'three';
 import { criaPintor } from './cena.js';
 import { criaLente, ZOOM } from './lente.js';
+import { CICLO, PASSO } from './tinta.js';
 
-const G = T.MathUtils.degToRad, LIM = { yaw: [G(-45), G(48)], pit: [G(-14), G(26)] }, INICIO = 36 / 24, CIMA = new T.Vector3(0, 1, 0);      // a capa é o quadro 36
+const G = T.MathUtils.degToRad, LIM = { yaw: [G(-45), G(48)], pit: [G(-14), G(26)] }, INICIO = 48 / 24, SAIDA = .45, CIMA = new T.Vector3(0, 1, 0);      // a capa é o quadro 48
 const palco = document.querySelector('#palco-hero'), canvas = palco.querySelector('canvas'), pausa = document.querySelector('[data-hero-pausa]'), dica = document.querySelector('[data-hero-dica]'), zoom = document.querySelector('[data-hero-zoom]'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
 
 async function liga() {
-  const p = await criaPintor(canvas, { dprMax: 1.5, sombra: innerWidth < 900 ? 1024 : 2048 }), { camera, dados, r } = p, tr = dados.trilho, lente = criaLente(camera, p.raiz, dados.camera.fovV), eixo = new T.Vector3(dados.pontos.quadril[0], 1.15, dados.pontos.quadril[2]);
-  let yaw = 0, pit = 0, yawQ = 0, pitQ = 0, z = 1, zQ = 1, W = 0, H = 0, rodando = !calmo.matches, visivel = true, antes = 0, laco = 0, w = 0, h = 0; const pos = new T.Vector3(), dir = new T.Vector3(), lado = new T.Vector3(), K = new T.Vector3(), x158 = tr[158 * 6];
+  const p = await criaPintor(canvas, { dprMax: 1.5, sombra: innerWidth < 900 ? 1024 : 2048 }), { camera, dados, r } = p, lente = criaLente(camera, p.homem, dados.camera.fovV);
+  let yaw = 0, pit = 0, yawQ = 0, pitQ = 0, z = 1, zQ = 1, W = 0, H = 0, rodando = !calmo.matches, visivel = true, antes = 0, laco = 0, w = 0, h = 0; const pos = new T.Vector3(), dir = new T.Vector3(), lado = new T.Vector3(), K = new T.Vector3();
   const giro = new T.Quaternion(), giro2 = new T.Quaternion(), preso = (v, [a, b]) => Math.max(a, Math.min(b, v));
 
   function enquadra() {                                       // quadro 2:1 do Blender; em tela estreita, abre o ângulo para caber o pintor e o rolo
@@ -17,8 +18,9 @@ async function liga() {
     W = w / h > 1.3 ? Math.max(w, 2 * h) : Math.min(2 * h, w / .66); H = W / 2; camera.fov = dados.camera.fovV; camera.aspect = 2; lente.fecha(z, W, H, w, h);
   }
   function filma(dt = 1) {
-    const f = Math.min(p.agora() * dados.fps, dados.fim), i = Math.floor(f), k = f - i, a = i * 6, b = Math.min(i + 1, dados.fim) * 6, v = n => tr[a + n] + (tr[b + n] - tr[a + n]) * k;
-    pos.set(v(0), v(1), v(2)); dir.set(v(3), v(4), v(5)).normalize(); K.copy(eixo); K.x += pos.x - x158;
+    // a câmera acompanha o passo e a altura do rolo, como quem filma de lado
+    const f = p.agora() * dados.fps / CICLO, sobe = Math.cos(2 * Math.PI * f), anda = PASSO * f;
+    pos.set(2.46 + anda, 1.395 + .045 * sobe, 1.95 - .045 * sobe); dir.set(-.589, .15 * sobe - .115, -.796).normalize(); K.set(.62 + anda, 1.15, .75);
     giro.setFromAxisAngle(CIMA, yaw); lado.crossVectors(dir, CIMA).normalize().applyQuaternion(giro); giro2.setFromAxisAngle(lado, -pit).multiply(giro);     // gira câmera e olhar juntos: o pintor não sai do lugar na tela
     camera.position.copy(pos.sub(K).applyQuaternion(giro2)).add(K); dir.applyQuaternion(giro2); lente.segue(dt, z); lente.recua(z);
     camera.position.y = Math.max(.25, camera.position.y); camera.lookAt(dir.add(camera.position)); lente.fecha(z, W, H, w, h);
@@ -32,6 +34,7 @@ async function liga() {
   }
   function quadro(agora) {
     laco = requestAnimationFrame(quadro); const ms = agora - antes, dt = Math.min(.05, ms / 1000); antes = agora; mede(ms); if (rodando) p.passo(dt);
+    palco.classList.toggle('troca', rodando && p.FIM - p.agora() < SAIDA);            // no fim das faixas a imagem some um instante e ele recomeça
     const e = 1 - Math.exp(-dt * 9); yaw += (yawQ - yaw) * e; pit += (pitQ - pit) * e; z = Math.abs(zQ - z) < .0005 ? zQ : z * (zQ / z) ** e; filma(dt); p.desenha();
   }
   const aplica = () => {

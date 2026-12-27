@@ -6,33 +6,32 @@ import { criaPintor } from './cena.js';
 const $ = s => document.querySelector(s), canvas = $('#cena'), carga = $('#carga');
 try {
   const p = await criaPintor(canvas, { progresso: v => { carga.lastElementChild.textContent = Math.round(Math.min(1, v) * 100) + '%'; } });
-  const C = p.dados.camera, Q = p.dados.pontos, mais = (a, b) => a.map((x, i) => x + b[i]);
+  const C = p.dados.camera, H = p.homem, mais = (a, b) => a.map((x, i) => x + b[i]);
   const params = new URLSearchParams(location.search), inicial = params.get('vista');
   const detalhaRosto = nome => nome === 'rosto' || nome === 'perfil';
   const abreRosto = detalhaRosto(inicial);
-  const quadroRosto = 36 / p.dados.fps;
-  // No quadro 36 a cabeça está erguida e o rolo já passou pelo rosto.
-  // Usa a transformação do próprio osso para enquadrar a cabeça de frente.
-  p.tempo(quadroRosto);
-  p.raiz.updateMatrixWorld(true);
-  const esqueleto = p.corpo.skeleton, cabeca = esqueleto.getBoneByName('cabeca');
-  const matriz = cabeca.matrixWorld.clone().multiply(esqueleto.boneInverses[esqueleto.bones.indexOf(cabeca)]).multiply(p.corpo.bindMatrix);
-  const naCabeca = (y, z, x = 0) => new T.Vector3(x - .021, y, z).applyMatrix4(matriz).toArray();
+  // instante de referência das vistas: cabeça erguida, rolo já acima do rosto
+  const REFERENCIA = 54 / p.dados.fps;
+  p.tempo(REFERENCIA);
+  const onde0 = o => o.getWorldPosition(new T.Vector3()).toArray(), Q = { cabeca: onde0(H.cabeca), mao_frente: onde0(H.mao), quadril: onde0(H.quadril) };
+  const olhos = H.olhos[0].position.clone().add(H.olhos[1].position).multiplyScalar(.5);
+  // ponto medido a partir do meio dos olhos, no espaço da cabeça
+  const naCabeca = (x, y, z) => H.cabeca.localToWorld(new T.Vector3(x, y, z).add(olhos)).toArray();
   if (!abreRosto) p.tempo(0);
   // [posição, alvo, abertura, osso que a câmera acompanha]
   const VISTAS = { hero: [C.pos, C.alvo, C.fovV], frente: [mais(Q.cabeca, [.75, .02, -2.3]), mais(Q.cabeca, [.1, -.35, 0]), 34], costas: [mais(Q.cabeca, [1.1, .35, 2.5]), mais(Q.cabeca, [0, -.4, -.2]), 34],
-    rosto: [naCabeca(1.664, .728), naCabeca(1.638, 0), 36, 'cabeca'],
-    perfil: [naCabeca(1.653, .185, -.687), naCabeca(1.638, -.022), 36, 'cabeca'],
-    maos: [mais(Q.mao_frente, [1.05, .22, .75]), mais(Q.mao_frente, [.08, -.10, .22]), 30, 'antebracoL'], corpo: [mais(Q.quadril, [2.7, .35, 1.5]), mais(Q.quadril, [-.25, -.05, -.25]), 42] };
-  carga.hidden = true; $('#ficha').textContent = `${Math.round(p.faces / 1000)} mil faces, ${p.corpo.skeleton.bones.length} ossos, dedos articulados`;
+    rosto: [naCabeca(.10, .02, .66), naCabeca(0, -.02, -.06), 36, H.cabeca],
+    perfil: [naCabeca(-.66, .01, .06), naCabeca(0, -.02, -.08), 36, H.cabeca],
+    maos: [mais(Q.mao_frente, [.62, .12, .62]), mais(Q.mao_frente, [0, -.03, .02]), 30, H.mao], corpo: [mais(Q.quadril, [2.7, .35, 1.5]), mais(Q.quadril, [-.05, -.05, -.25]), 42] };
+  carga.hidden = true; $('#ficha').textContent = `${Math.round(p.faces / 1000)} mil faces, ${p.corpo.skeleton.bones.length} ossos, dedos e olhos articulados`;
   const orb = new OrbitControls(p.camera, canvas); orb.enableDamping = true; orb.dampingFactor = .08; orb.minDistance = .35; orb.maxDistance = 6; orb.maxPolarAngle = Math.PI * .52; orb.target.set(...C.alvo); orb.update();
   let rodando = !abreRosto && !matchMedia('(prefers-reduced-motion: reduce)').matches, viagem = null, antes = performance.now(), osso = null; const onde = new T.Vector3(), foi = new T.Vector3(); $('#pausa').textContent = rodando ? 'Pausar' : 'Continuar';
   const ossos = new T.SkeletonHelper(p.raiz); ossos.visible = false; ossos.material.depthTest = false; ossos.renderOrder = 5; p.cena.add(ossos);
   const fovDe = f => { const a = p.camera.aspect; return a >= 1.6 ? f : T.MathUtils.radToDeg(2 * Math.atan(Math.tan(T.MathUtils.degToRad(f / 2)) * Math.min(1.9, 1.6 / a))); }; let fov = C.fovV;
   const ajusta = () => { p.tamanho(innerWidth, innerHeight); p.camera.fov = fovDe(fov); p.camera.updateProjectionMatrix(); }; addEventListener('resize', ajusta); ajusta();
   function vai(nome, ja) {
-    document.querySelectorAll('[data-vista]').forEach(x => x.setAttribute('aria-pressed', x.dataset.vista === nome)); const [pos, alvo, f, o] = VISTAS[nome]; osso = o ? p.raiz.getObjectByName(o) : null; const d = new T.Vector3();
-    if (osso) { const s = p.agora(); p.tempo(detalhaRosto(nome) ? quadroRosto : p.ENTRADA + 34 / 24); osso.getWorldPosition(foi); p.tempo(s); p.raiz.updateMatrixWorld(true); osso.getWorldPosition(onde); d.subVectors(onde, foi); foi.copy(onde); }
+    document.querySelectorAll('[data-vista]').forEach(x => x.setAttribute('aria-pressed', x.dataset.vista === nome)); const [pos, alvo, f, o] = VISTAS[nome]; osso = o || null; const d = new T.Vector3();
+    if (osso) { const s = p.agora(); p.tempo(REFERENCIA); osso.getWorldPosition(foi); p.tempo(s); p.raiz.updateMatrixWorld(true); osso.getWorldPosition(onde); d.subVectors(onde, foi); foi.copy(onde); }
     viagem = { k: ja ? 1 : 0, p0: p.camera.position.clone(), a0: orb.target.clone(), f0: fov, p1: new T.Vector3(...pos).add(d), a1: new T.Vector3(...alvo).add(d), f1: f };
     if (ja) { p.camera.position.copy(viagem.p1); orb.target.copy(viagem.a1); fov = f; p.camera.fov = fovDe(f); p.camera.updateProjectionMatrix(); orb.update(); viagem = null; }
   }
@@ -42,11 +41,10 @@ try {
   $('#pausa').onclick = e => { rodando = !rodando; e.target.textContent = rodando ? 'Pausar' : 'Continuar'; };
   $('#refaz').onclick = () => { p.tempo(0); rodando = true; $('#pausa').textContent = 'Pausar'; };
   const chave = (id, f) => $(id).onclick = e => { const v = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', v); f(v); };
-  const pele = p.corpo.material, argila = new T.MeshStandardMaterial({ color: 0xcac3b6, roughness: .82 });
+  const argila = new T.MeshStandardMaterial({ color: 0xcac3b6, roughness: .82 }), pele = p.pele.map(o => o.material);
   chave('#relevo', ativo => {
-    const material = ativo ? argila : pele;
-    material.wireframe = p.corpo.material.wireframe;
-    p.corpo.material = material;
+    argila.wireframe = pele[0].wireframe;
+    p.pele.forEach((o, i) => { o.material = ativo ? argila : pele[i]; });
   });
   if (params.get('relevo') === '1') $('#relevo').click();
   chave('#malha', v => p.malhas.forEach(m => { m.material.wireframe = v; })); chave('#ossos', v => { ossos.visible = v; });

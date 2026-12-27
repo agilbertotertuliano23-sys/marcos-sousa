@@ -81,7 +81,7 @@ export async function iniciarJogo(params,carga) {
     quadro=Math.min(DURACAO,quadro+dt*p.dados.fps);
     p.pintar(quadro);
     // Planos de detalhe durante as passadas. Escolher uma câmera fixa a vista.
-    const detalhe=(quadro>=105&&quadro<171)||(quadro>=412&&quadro<470);
+    const detalhe=(quadro>=124&&quadro<186)||(quadro>=310&&quadro<366);
     const prevista=detalhe?'rolo':'pintor';
     if(automatica&&modo!==prevista) camera(prevista);
     else if(!orb.enabled) enquadraJogo(p,modo,quadro);

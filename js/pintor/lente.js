@@ -3,8 +3,8 @@
 import * as T from 'three';
 
 export const ZOOM = [.72, 3.2];
-export function criaLente(camera, raiz, fovV) {
-  const rosto = raiz.getObjectByName('cabeca'), mao = raiz.getObjectByName('maoL'), a = new T.Vector3(), b = new T.Vector3(), foco = new T.Vector3(), v = new T.Vector3(), tg = Math.tan(T.MathUtils.degToRad(fovV / 2)); let novo = true;
+export function criaLente(camera, homem, fovV) {
+  const rosto = homem.cabeca, mao = homem.mao, a = new T.Vector3(), b = new T.Vector3(), foco = new T.Vector3(), v = new T.Vector3(), tg = Math.tan(T.MathUtils.degToRad(fovV / 2)); let novo = true;
   return {
     segue(dt, z) { rosto.getWorldPosition(a); mao.getWorldPosition(b); a.y += .04; a.lerp(b, Math.max(.10, .42 - .16 * (z - 1))); if (novo) { foco.copy(a); novo = false; } else foco.lerp(a, 1 - Math.exp(-dt * 7)); },
     recua(z) { if (z < 1) camera.position.sub(foco).divideScalar(z).add(foco); },

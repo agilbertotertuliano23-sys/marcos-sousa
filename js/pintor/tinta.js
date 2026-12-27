@@ -4,8 +4,8 @@ export const CORES = [
   ['Azul-petróleo', '#326467'], ['Argila', '#bb6042'],
   ['Oliva', '#828855'], ['Azul-ardósia', '#436386'], ['Areia', '#d2af81']
 ];
-export const CICLO = 62, PASSO = .15, FAIXAS = 8;
-const ALTO = 45, FINAL = (FAIXAS-1)*CICLO + ALTO;
+export const CICLO = 62, PASSO = .15, FAIXAS = 6;
+const BORDA = 1.415, ALTO = CICLO - 1, FINAL = (FAIXAS-1)*CICLO + ALTO;
 export const DURACAO = FINAL + 32;
 
 export function passada(quadro) {
@@ -30,7 +30,7 @@ const pintura = `
   float pronta = (1.-smoothstep(anterior-largura, anterior+largura, borda))
     * (1.-smoothstep(topo-.011,topo+.007,p.y));
   float nova = (1.-smoothstep(direita-largura,direita+largura,borda))
-    * (1.-smoothstep(frente-.008,frente+.003,p.y+(gr.r-.5)*.007))
+    * smoothstep(frente-.003,frente+.008,p.y+(gr.r-.5)*.007)
     * (1.-smoothstep(topo-.011,topo+.007,p.y));
   float faixa = max(pronta,nova) * smoothstep(.176,.187,p.y+(fibra-.5)*.012);
   float cobertura = mix(faixa,1.,arremate);
@@ -76,8 +76,8 @@ function reboco() {
 export function criaTinta(cena) {
   const grao=reboco();
   grao.repeat.set(3.1,3.7);
-  const u={tinta:{value:new T.Color(CORES[0][1])}, anterior:{value:1.115}, direita:{value:1.115},
-    frente:{value:0}, arremate:{value:0}, grao:{value:grao}};
+  const u={tinta:{value:new T.Color(CORES[0][1])}, anterior:{value:BORDA}, direita:{value:BORDA},
+    frente:{value:2.25}, arremate:{value:0}, grao:{value:grao}};
   const mat=new T.MeshStandardMaterial({bumpMap:grao,bumpScale:.00061});
   mat.onBeforeCompile = shader => {
     Object.assign(shader.uniforms,u);
@@ -101,9 +101,10 @@ export function criaTinta(cena) {
       manga.color.copy(u.tinta.value).multiplyScalar(.78);
     },
     aplica({faixa,fase,acabamento},rolo) {
-      u.anterior.value=1.115+faixa*PASSO;
-      u.direita.value=fase>=45?u.anterior.value+PASSO:rolo.x+.115;
-      u.frente.value=fase<12?0:fase>=45?2.25:Math.max(.332,rolo.y+.021);
+      // o rolo anda para o lado lá em cima, desce molhando a parede e sobe pela mesma faixa
+      u.anterior.value=BORDA+faixa*PASSO;
+      u.direita.value=u.anterior.value+(fase>=9?PASSO:T.MathUtils.clamp(rolo.x+.115-u.anterior.value,0,PASSO));
+      u.frente.value=fase>=30?0:Math.max(0,rolo.y-.021-.06*(1-T.MathUtils.smoothstep(rolo.y,.238,.70)));
       u.arremate.value=acabamento;
     }
   };
