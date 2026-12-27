@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinte a sala · Marcos Pintura</title>
+<link rel="stylesheet" href="css/modelo.css"><link rel="stylesheet" href="css/jogo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="cena" tabindex="0" aria-label="Marcos pintando uma sala em 3D. Segure a barra de espaço ou toque na parede para pintar."></canvas>
+<p id="carga" role="status">Preparando a sala… <b>0%</b></p>
+<aside id="inspetor" hidden>
+<a class="retorno" href="modelo.html">Voltar à sala</a>
+<header><h1>Pintor 3D</h1><p id="ficha"></p></header>
+<nav aria-label="Controles do modelo">
+  <div role="group" aria-label="Câmera">
+    <button data-vista="hero" aria-pressed="true">Hero</button><button data-vista="frente">Frente</button><button data-vista="costas">Costas</button>
+    <button data-vista="rosto">Rosto</button><button data-vista="perfil">Perfil</button><button data-vista="maos">Mãos</button><button data-vista="corpo">Corpo inteiro</button>
+  </div>
+  <div role="group" aria-label="Animação e malha">
+    <button id="pausa">Pausar</button><button id="refaz">Pintar de novo</button>
+    <button id="relevo" aria-pressed="false" title="Ver a forma do rosto sem a textura da pele">Relevo</button><button id="malha" aria-pressed="false">Malha</button><button id="ossos" aria-pressed="false">Esqueleto</button>
+  </div>
+</nav>
+<footer>Arraste para girar, role para aproximar. Personagem: <a href="https://sketchfab.com/3d-models/realistic-male-character-c67725338c4d40fcafa5918009ccbc37" target="_blank" rel="noopener">Realistic Male Character</a>, de adhamasalah, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, com esqueleto e animação adicionados.</footer>
+</aside>
+<div id="jogo" hidden>
+  <div class="barra">
+    <a class="sair" href="./#inicio" aria-label="Voltar ao site"><svg><use href="#voltar"/></svg><span>Marcos Pintura</span></a>
+    <div class="cameras" role="group" aria-label="Câmeras">
+      <button data-cam="pintor" aria-label="Pintor" title="Pintor (1)"><svg><use href="#pessoa"/></svg><span>Pintor</span></button>
+      <button data-cam="rolo" aria-label="Rolo" title="Rolo (2)"><svg><use href="#rolo"/></svg><span>Rolo</span></button>
+      <button data-cam="maquete" aria-label="Maquete" title="Maquete (3)"><svg><use href="#cubo"/></svg><span>Maquete</span></button>
+      <button data-cam="oficina" aria-label="Oficina" title="Oficina (4)"><svg><use href="#oficina"/></svg><span>Oficina</span></button>
+    </div>
+    <div class="extras">
+      <a href="?vista=rosto" id="ver-rosto" title="Ver o rosto e o modelo" aria-label="Ver o rosto e o modelo"><svg><use href="#retrato"/></svg></a>
+      <button id="reiniciar" aria-label="Recomeçar a pintura" title="Recomeçar (R)"><svg><use href="#refazer"/></svg></button>
+    </div>
+  </div>
+  <div class="faixa">
+    <div class="paleta">
+      <strong id="tom"></strong>
+      <div id="amostras" role="group" aria-label="Escolha uma cor"></div>
+    </div>
+    <div class="acao">
+      <p id="instrucao"></p>
+      <button id="pintar" aria-describedby="instrucao">
+        <span id="giro"><svg><use href="#rolo"/></svg></span>
+        <span id="comando">Segure para pintar</span>
+        <b id="percentual">0%</b>
+      </button>
+    </div>
+  </div>
+  <div id="resultado" role="status"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="voltar" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="pessoa" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-5.7h4a6 6 0 0 1 6 5.7v2Z"/></symbol>
+    <symbol id="rolo" viewBox="0 0 24 24"><rect x="2" y="3" width="16" height="6.5" rx="1.5"/><path d="M18 6h2.8v6H11v3"/><rect x="9.3" y="15" width="3.4" height="6.6" rx="1"/></symbol>
+    <symbol id="cubo" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/></symbol>
+    <symbol id="oficina" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 13h20m-15-2v4m10-4v4"/></symbol>
+    <symbol id="retrato" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m5-6v1m8-1v1m-7 4q3 2.5 6 0"/></symbol>
+    <symbol id="refazer" viewBox="0 0 24 24"><path d="M3 5v6h6m-6-.5a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="concluido" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </defs></svg>
+</div>
+<script type="module" src="js/pintor/entrada.js"></script>
+</body>
+</html>

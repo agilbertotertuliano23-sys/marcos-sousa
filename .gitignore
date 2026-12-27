@@ -1,0 +1,11 @@
+# So vai para o repositorio o que o site usa. Fotos de referencia, videos e arquivos de trabalho ficam no computador.
+/*
+!/.gitignore
+!/.htaccess
+!/index.html
+!/modelo.html
+!/LEIA-ME.md
+!/assets/
+!/css/
+!/js/
+!/vendor/

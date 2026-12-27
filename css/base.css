@@ -1,0 +1,22 @@
+:root {
+  --azul: #1780a1; --azul-texto: #1d4e74; --vermelho: #e60000; --tinta: #16191c; --texto: #3a4147; --parede: #dcdcda; --noite: #252525;
+  --margem: clamp(20px, 10.3vw, 220px); --fonte: "Sen", "Segoe UI", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font: 400 1rem/1.65 var(--fonte); color: var(--texto); background: #fff; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, blockquote { margin: 0; padding: 0; } ul { list-style: none; }
+img, svg { display: block; } img { max-width: 100%; height: auto; }
+h2 { font-size: clamp(1.6rem, 2.7vw, 2.4rem); line-height: 1.15; font-weight: 700; color: var(--tinta); text-wrap: balance; }
+p { text-wrap: pretty; } a { color: inherit; }
+:focus-visible { outline: 3px solid #0b4d63; outline-offset: 3px; }
+.pular { position: absolute; left: 12px; top: -60px; z-index: 30; background: #fff; padding: 10px 16px; } .pular:focus { top: 12px; }
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 30px; background: var(--azul); color: #fff; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; font-size: 1rem; transition: background-color .2s; }
+.botao:hover { background: #0f6784; } .botao--vermelho { background: var(--vermelho); } .botao--vermelho:hover { background: #b80000; }
+.botao--pilula { border-radius: 99px; padding: 0 48px; }
+.seta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; text-decoration: none; } .seta svg { width: 17px; height: 17px; transition: transform .25s cubic-bezier(.2, .7, .2, 1); } .seta:hover svg { transform: translateX(6px); }
+.setas { display: flex; box-shadow: 0 8px 22px rgb(20 40 50 / .13); width: max-content; }
+.setas button { width: 56px; height: 56px; display: grid; place-items: center; border: 0; background: #fff; color: var(--tinta); cursor: pointer; transition: background-color .2s, color .2s; }
+.setas button:last-child { background: var(--azul); color: #fff; } .setas button:hover { background: #0f6784; color: #fff; } .setas svg { width: 24px; height: 24px; }
+.icones { position: absolute; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }

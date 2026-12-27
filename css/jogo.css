@@ -1,0 +1,89 @@
+#jogo {
+  --vidro: rgb(17 28 30 / .77);
+  --filete: 1px solid rgb(255 255 255 / .23);
+  --tom: #347777;
+  --recuo: clamp(16px, 3vw, 52px);
+  position: fixed; inset: 0; color: #fff; pointer-events: none;
+  background: linear-gradient(to bottom, #11090052, transparent 20%, transparent 73%, #0e100f70),
+    radial-gradient(ellipse at center, transparent 32%, rgb(20 12 6 / .28) 106%);
+  user-select: none;
+}
+#jogo[hidden], #inspetor[hidden] { display: none; }
+.jogando canvas { cursor: crosshair; outline: none; }
+.jogando[data-vista=maquete] #jogo { background: none; }
+.jogando[data-vista=maquete] #instrucao { color: #2c3637; text-shadow: 0 0 4px #fff; }
+.jogando[data-vista=maquete] canvas { cursor: grab; }
+.jogando[data-vista=maquete] canvas:active { cursor: grabbing; }
+#jogo button, #jogo a, .retorno {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px;
+  color: inherit; line-height: 1.15; font-family: inherit; font-size: 14px;
+  font-weight: 600; white-space: nowrap; text-decoration: none;
+  pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+#jogo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+#jogo :focus-visible, .retorno:focus-visible { outline: 2px solid #ffc070; outline-offset: 3px; }
+.barra, .faixa { position: absolute; inset-inline: var(--recuo); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.barra { top: max(19px,env(safe-area-inset-top)); }
+.faixa { bottom: max(var(--recuo),env(safe-area-inset-bottom)); align-items: end; }
+#jogo .sair, .cameras, .extras, .retorno, .paleta, #pintar, #resultado:not(:empty) {
+  background: var(--vidro,#182826da); border: var(--filete); border-radius: 28px;
+  box-shadow: 0 4px 24px #16130820; backdrop-filter: blur(15px);
+}
+#jogo .sair { padding-right: 20px; font-size: 15px; }
+.cameras, .extras { display: flex; padding: 4px; }
+.cameras { position: absolute; left: 50%; transform: translateX(-50%); }
+#jogo .extras > * { padding: 0; }
+#jogo button:hover, #jogo a:hover { background: #ffffff24; }
+#jogo button[aria-pressed=true] { background: #fff8ea; color: #152d2e; }
+.paleta { display: grid; padding: 13px 14px 9px; gap: 4px; border-radius: 22px; }
+.paleta strong { font-size: 14px; font-weight: 500; padding-left: 6px; }
+#amostras { display: flex; }
+#jogo #amostras button { background: transparent; padding: 0; }
+#amostras button::after { content: ""; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #ffffff80; background: var(--cor); }
+#amostras button[aria-pressed=true]::after { outline: 2px solid white; outline-offset: 3px; }
+#amostras button:hover::after { border-color: white; }
+.acao { display: grid; justify-items: end; gap: 11px; }
+#instrucao { font-size: 14px; font-weight: 600; text-shadow: 0 1px 6px #161407, 0 0 14px black; }
+#jogo #pintar { height: 64px; gap: 13px; padding: 7px 19px 7px 7px; background: #fffaef; color: #172d2e; font-size: 16px; touch-action: none; -webkit-touch-callout: none; }
+#jogo #pintar.ativo { background: #e6f2e9; }
+#jogo #pintar:hover { box-shadow: 0 0 0 3px #ffffff66; }
+#percentual { font: 600 14px/1.2 ui-monospace,monospace; font-variant-numeric: tabular-nums; width: 4ch; text-align: right; }
+#giro { display: grid; place-items: center; position: relative; width: 49px; height: 49px; color: white; border-radius: 50%; background: conic-gradient(#163838 var(--porcao,0%), #d6cfc0 0); }
+#giro::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--tom); }
+#giro svg { position: relative; filter: drop-shadow(0 1px 2px #21272080); }
+#resultado:not(:empty) { position: absolute; top: 17%; left: 50%; transform: translateX(-50%); padding: 12px 20px; text-align: center; font-weight: 600; white-space: nowrap; }
+.retorno { position: fixed; top: 20px; right: 20px; color: white; }
+@media(max-width: 950px) {
+  #jogo .sair span, #jogo .cameras button:not([aria-pressed=true]) span { display: none; }
+  #jogo .sair, #jogo .cameras button:not([aria-pressed=true]) { padding: 0; }
+}
+@media(max-width: 640px) {
+  #jogo { --recuo: 12px; }
+  #jogo .cameras button span { display: none; }
+  #jogo .cameras button { padding: 0; }
+  .cameras { position: static; transform: none; }
+  .barra { gap: 4px; top: max(10px,env(safe-area-inset-top)); }
+  .faixa { flex-direction: column; align-items: center; gap: 14px; }
+  .acao { gap: 7px; justify-items: center; }
+  .paleta { padding: 3px 9px; border-radius: 32px; }
+  #jogo #pintar { height: 59px; }
+  .paleta strong { position: absolute; top: -26px; left: 0; width: 100%; text-align: center; text-shadow: 0 1px 6px #151209,0 0 13px black; }
+  #instrucao { font-size: 13px; }
+  .retorno { top: 11px; right: 10px; min-height: 38px; padding: 0 10px; font-size: 12px; }
+  #inspetor header { max-width: 58%; }
+}
+@media(max-width: 390px) {
+  .barra { inset-inline: 4px; }
+  #jogo .barra button, #jogo .barra a { min-width: 39px; }
+  #jogo .extras, #jogo .cameras { padding-inline: 2px; }
+  #jogo .sair { min-width: 38px; }
+}
+@media(max-height: 540px) and (orientation:landscape) {
+  .barra { top: 7px; }
+  .faixa { bottom: 9px; }
+  .paleta { padding: 1px 7px; }
+  .paleta strong, #instrucao { display:none; }
+  #jogo #pintar { height: 53px; font-size: 14px; }
+  #giro { width: 42px; height: 42px; }
+}

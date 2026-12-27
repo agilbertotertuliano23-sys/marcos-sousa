@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcos Pintura | Pintura de casas, escritórios e hotéis</title>
+<meta name="description" content="Pintura de casas, escritórios e hotéis. Conte o que você quer pintar e peça um orçamento.">
+<meta name="theme-color" content="#1780a1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sen:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/topo.css"><link rel="stylesheet" href="css/hero.css"><link rel="stylesheet" href="css/secoes.css"><link rel="stylesheet" href="css/rodape.css">
+<link rel="preload" as="image" href="assets/hero/capa-v2.webp">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Marcos Pintura</a>
+  <ul class="topo__contato">
+    <li><svg aria-hidden="true"><use href="#i-fone"/></svg><span>Ligue:</span> <a data-dado="telefone"></a></li>
+    <li><svg aria-hidden="true"><use href="#i-email"/></svg><span>E-mail:</span> <a data-dado="email"></a></li>
+  </ul>
+  <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+  <nav id="menu" class="menu" aria-label="Principal" hidden>
+    <a href="#inicio">Início</a><a href="modelo.html">Pintar em 3D</a><a href="modelo.html?vista=maquete">Maquete</a><a href="#servicos">O que fazemos</a><a href="#sobre">Sobre</a><a href="#portfolio">Portfólio</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="inicio" aria-label="Apresentação">
+  <div class="hero__palco" id="palco-hero">
+    <img src="assets/hero/capa-v2.webp" width="1600" height="800" alt="Marcos de boné branco passando tinta azul-petróleo com o rolo ao lado da janela com persiana de bambu" fetchpriority="high">
+    <canvas tabindex="0" role="img" aria-label="Cena 3D do pintor trabalhando. Arraste ou use as setas do teclado para girar."></canvas>
+  </div>
+  <div class="hero__texto" aria-live="polite">
+    <h1><span>Nós pintamos</span> <strong data-hero="titulo">a sua casa</strong></h1>
+    <p data-hero="texto">Sala, quarto, fachada ou muro. Você escolhe a cor, e a parede fica lisa, coberta por igual e com o canto bem recortado.</p>
+    <p class="hero__botoes"><a class="botao botao--vermelho" href="modelo.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="16" height="6.5" rx="1.5"/><path d="M18 6h3v6H11v3"/><rect x="9.3" y="15" width="3.4" height="6.6" rx="1"/></svg>Pintar em 3D</a><a class="botao" href="#contato" data-zap="Olá, Marcos! Quero um orçamento de pintura.">Fale com o Marcos</a></p>
+    <div class="hero__visitas"><a href="modelo.html?vista=maquete">Ver maquete</a><a href="modelo.html?vista=rosto">Ver personagem</a><a href="#servicos">Serviços</a></div>
+  </div>
+  <div class="setas hero__setas">
+    <button type="button" data-hero-passo="-1" aria-label="Ambiente anterior"><svg aria-hidden="true"><use href="#i-volta"/></svg></button><button type="button" data-hero-passo="1" aria-label="Próximo ambiente"><svg aria-hidden="true"><use href="#i-vai"/></svg></button>
+  </div>
+  <div class="hero__zoom" data-hero-zoom hidden><button type="button" aria-label="Aproximar">+</button><button type="button" aria-label="Afastar">&minus;</button></div>
+  <button class="hero__dica" type="button" data-hero-dica hidden disabled>Arraste para girar</button>
+  <button class="hero__pausa" type="button" data-hero-pausa aria-label="Pausar a animação" hidden><i></i></button>
+</section>
+
+<section class="servicos" id="servicos">
+  <h2>O que fazemos</h2>
+  <ul>
+    <li><svg aria-hidden="true"><use href="#i-casa"/></svg><h3>Pintura de casas</h3><p>Paredes, tetos, portas e fachada. Móveis e piso ficam cobertos enquanto a tinta seca.</p><a class="seta" href="#contato" data-zap="Olá, Marcos! Quero pintar minha casa.">Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+    <li><svg aria-hidden="true"><use href="#i-predio"/></svg><h3>Pintura de escritórios</h3><p>Salas, recepções e lojas nas cores da sua marca, com o serviço dividido por ambiente.</p><a class="seta" href="#contato" data-zap="Olá, Marcos! Quero pintar meu escritório.">Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+    <li><svg aria-hidden="true"><use href="#i-hotel"/></svg><h3>Pintura de hotéis</h3><p>Quartos, corredores e áreas comuns de hotéis e pousadas, pintados por andar ou por ala.</p><a class="seta" href="#contato" data-zap="Olá, Marcos! Quero pintar meu hotel ou pousada.">Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+  </ul>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="sobre__texto">
+    <h2>Sobre a Marcos Pintura</h2>
+    <p>Uma boa pintura começa antes da tinta. Primeiro vem a parede: lixar, corrigir furos e trincas, passar o selador. Depois, as demãos, com o tempo de secagem respeitado entre uma e outra. No fim, o ambiente volta limpo para você usar.</p>
+    <a class="seta" href="#contato" data-zap="Olá, Marcos! Quero saber mais sobre o seu trabalho.">Conversar com o Marcos <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+  </div>
+  <img src="assets/fotos/sobre.webp" width="1240" height="1050" loading="lazy" alt="Rolo com tinta azul subindo por uma parede branca">
+</section>
+
+<section class="portfolio" id="portfolio">
+  <h2>Nosso portfólio</h2>
+  <div class="setas portfolio__setas">
+    <button type="button" data-carrossel="-1" aria-label="Fotos anteriores"><svg aria-hidden="true"><use href="#i-volta"/></svg></button><button type="button" data-carrossel="1" aria-label="Próximas fotos"><svg aria-hidden="true"><use href="#i-vai"/></svg></button>
+  </div>
+  <ul class="portfolio__trilho" tabindex="0" aria-label="Fotos do portfólio">
+    <li><img src="assets/fotos/cores.webp" width="1000" height="812" loading="lazy" alt="Três faixas de tinta, verde, vermelha e laranja, cada uma com seu rolo"></li>
+    <li><img src="assets/fotos/latas.webp" width="1000" height="812" loading="lazy" alt="Latas de tinta abertas em várias cores, vistas de cima"></li>
+    <li><img src="assets/fotos/rolo.webp" width="1000" height="812" loading="lazy" alt="Rolo branco de cabo vermelho encostado em parede clara"></li>
+    <li><img src="assets/fotos/casa.webp" width="1000" height="812" loading="lazy" alt="Pintor aplicando tinta terracota"></li>
+    <li><img src="assets/fotos/maos.webp" width="1000" height="812" loading="lazy" alt="Mãos segurando o cabo do rolo diante de uma parede verde"></li>
+  </ul>
+</section>
+
+<section class="faixa">
+  <img src="assets/fotos/faixa.webp" width="1920" height="760" loading="lazy" alt="">
+  <div><h2>Vamos pintar o seu espaço?</h2><p>Conte quais ambientes você quer pintar, o tamanho aproximado e a cor que imagina. Com isso já dá para começar o orçamento.</p><a class="botao botao--vermelho" href="#contato" data-zap="Olá, Marcos! Quero pintar o meu espaço.">Falar agora</a></div>
+</section>
+
+<section class="clientes" id="clientes">
+  <h2>O que dizem os clientes</h2>
+  <div class="clientes__quadro" id="depoimentos" aria-live="polite"></div>
+  <div class="clientes__pontos" id="pontos"></div>
+  <a class="botao botao--vermelho botao--pilula" href="#contato" data-zap="Olá, Marcos! Quero um orçamento de pintura.">Pedir orçamento</a>
+  <p>Mande fotos do ambiente junto com a mensagem para adiantar a conversa.</p>
+</section>
+</main>
+
+<footer class="rodape" id="contato">
+  <ul class="rodape__contato">
+    <li><svg aria-hidden="true"><use href="#i-local"/></svg><span data-dado="cidade"></span></li>
+    <li><svg aria-hidden="true"><use href="#i-fone"/></svg><a data-dado="telefone"></a></li>
+    <li><svg aria-hidden="true"><use href="#i-email"/></svg><a data-dado="email"></a></li>
+  </ul>
+  <form class="rodape__form" id="orcamento" novalidate>
+    <label for="pedido">O que você quer pintar?</label>
+    <input id="pedido" name="pedido" type="text" autocomplete="off" placeholder="Ex.: sala e dois quartos" aria-describedby="aviso">
+    <button class="botao botao--vermelho botao--pilula" type="submit">Enviar pelo WhatsApp</button>
+    <p id="aviso" role="status"></p>
+  </form>
+  <a class="rodape__rede" data-dado="instagram" aria-label="Instagram da Marcos Pintura"><svg aria-hidden="true"><use href="#i-insta"/></svg></a>
+</footer>
+<p class="credito">© <span id="ano"></span> Marcos Pintura. Personagem 3D: <a href="https://sketchfab.com/3d-models/realistic-male-character-c67725338c4d40fcafa5918009ccbc37" rel="noopener" target="_blank">Realistic Male Character</a>, de adhamasalah, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener" target="_blank">CC BY 4.0</a>, com modificações.</p>
+
+<svg width="0" height="0" class="icones" aria-hidden="true"><defs>
+  <symbol id="i-fone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.5 9.8 2l2 5-2.300 1.900a13 13 0 0 0 5.600 5.600L17 12.200l5 2-.5 3.200c-.3 2-1.900 3.600-4 3.500C9.700 20.500 3.500 14.300 3.100 6.500c-.1-2.100 1.500-3.700 3.500-4Z"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24"><path fill="currentColor" d="M2 5h20v2.200l-10 6-10-6V5Zm0 4.500 10 6 10-6V19H2V9.500Z"/></symbol>
+  <symbol id="i-local" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 1 7.500 7.500C19.500 15 12 22 12 22S4.500 15 4.500 9.500A7.500 7.500 0 0 1 12 2Zm0 4.700a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600Z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/></g><circle cx="16.700" cy="7.300" r="1.200" fill="currentColor"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.600" d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-vai" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.600" d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-casa" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 33 32 7l28 26-5 5.500L32 17 9 38.500 4 33Z"/><path d="M12 36v21h14V41h12v16h14V36M46 19.500V10h7v16"/></g></symbol>
+  <symbol id="i-predio" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M14 58V14h36v44M20 14V7h24v7M6 58h52M26 58V46h12v12"/><path d="M22 22h5v5h-5zM37 22h5v5h-5zM22 34h5v5h-5zM37 34h5v5h-5z"/></g></symbol>
+  <symbol id="i-hotel" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 58V6h30v52M36 24h22v34M3 58h58M16 58V47h10v11M44 58V48h7v10"/><path d="M14 14h4v5h-4zM25 14h4v5h-4zM14 25h4v5h-4zM25 25h4v5h-4zM14 36h4v5h-4zM25 36h4v5h-4zM43 32h3v4h-3zM50 32h3v4h-3zM43 40h3v3h-3zM50 40h3v3h-3z"/></g></symbol>
+</defs></svg>
+<script src="js/dados.js" defer></script><script src="js/site.js" defer></script><script src="js/carrossel.js" defer></script><script src="js/hero.js" defer></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="js/pintor/hero3d.js"></script>
+</body>
+</html>

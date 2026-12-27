@@ -1,0 +1,9 @@
+.topo { position: sticky; top: 0; z-index: 20; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 clamp(16px, 1.6vw, 32px); background: #fff; }
+.marca { font-weight: 800; font-size: clamp(1.4rem, 2.1vw, 1.9rem); letter-spacing: -.01em; color: var(--tinta); text-decoration: none; white-space: nowrap; }
+.topo__contato { display: flex; gap: clamp(24px, 4vw, 64px); } .topo__contato li { display: flex; align-items: center; gap: 7px; color: var(--tinta); }
+.topo__contato svg { width: 17px; height: 17px; color: var(--azul); } .topo__contato span { color: var(--azul); font-weight: 600; } .topo__contato a { text-decoration: none; } .topo__contato a[href]:hover { text-decoration: underline; }
+.topo__menu { width: 48px; height: 48px; border: 0; background: none; cursor: pointer; display: grid; align-content: center; justify-items: end; gap: 7px; padding: 0 2px; }
+.topo__menu i { height: 4px; width: 42px; background: var(--tinta); transition: transform .25s, opacity .2s, width .25s; } .topo__menu i:nth-child(2) { width: 27px; }
+.topo__menu[aria-expanded=true] i { width: 36px; } .topo__menu[aria-expanded=true] i:nth-child(1) { transform: translateY(11px) rotate(45deg); } .topo__menu[aria-expanded=true] i:nth-child(2) { opacity: 0; } .topo__menu[aria-expanded=true] i:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+.menu { position: absolute; top: 100%; right: 0; min-width: 270px; background: #fff; box-shadow: 0 18px 40px rgb(20 40 50 / .18); padding: 10px 0; } .menu a { display: block; padding: 12px 28px; font-weight: 600; color: var(--tinta); text-decoration: none; } .menu a:hover { background: var(--azul); color: #fff; }
+@media (max-width: 860px) { .topo { height: 64px; } .topo__contato { display: none; } .menu { left: 0; } }

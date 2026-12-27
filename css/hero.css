@@ -1,0 +1,28 @@
+/* A cena 3D ocupa a hero inteira: a parede ainda sem tinta fica atrás do texto e o pintor trabalha à direita. */
+.hero { position: relative; height: clamp(540px, calc(100svh - 76px), 50vw); min-height: 540px; background: #cfc3a4; }
+.hero__palco { position: absolute; inset: 0; overflow: hidden; }
+.hero__palco img, .hero__palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .hero__palco img { object-fit: cover; object-position: 100% 50%; }
+.hero__palco canvas { opacity: 0; transform: scaleX(-1); cursor: grab; touch-action: pan-y; transition: opacity .5s; } .hero__palco.ao-vivo canvas { opacity: 1; } .hero__palco canvas.girando { cursor: grabbing; } .hero__palco canvas:focus-visible { outline: 3px solid #0f4a5e; outline-offset: -3px; }
+.hero__texto { position: relative; pointer-events: none; height: 100%; display: flex; flex-direction: column; justify-content: center; width: min(38%, 580px); margin-left: clamp(20px, 6vw, 130px); }
+.hero h1 { color: #14181b; font-weight: 700; line-height: 1.14; text-transform: uppercase; text-wrap: balance; } .hero h1 span { display: block; font-size: clamp(1.7rem, 2.6vw, 2.8rem); } .hero h1 strong { display: block; font-weight: 700; font-size: clamp(1.9rem, 3.1vw, 3.4rem); color: #0f4a5e; }
+.hero__texto > p { max-width: 44ch; margin-top: 22px; color: #1d2225; } .hero__botoes { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero__setas { position: absolute; left: 50%; bottom: -28px; transform: translateX(-50%); z-index: 2; }
+.hero__texto a { pointer-events: auto; }
+.hero__botoes .botao { gap: 10px; padding-inline: 21px; }
+.hero__visitas { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-top: 16px; }
+.hero__visitas a { font-size: .91rem; color: #15323c; font-weight: 700; text-underline-offset: 4px; }
+@media (min-width:901px) {
+  .hero__palco::after { content: ""; pointer-events: none; position: absolute; inset:0; background: linear-gradient(90deg,#f5ebdaed 0%,#eee1cec9 31%,#e8dbc380 43%,transparent 60%); transition: opacity .35s; }
+  .de-perto .hero__palco::after { opacity:0; }
+}
+.hero__dica { position: absolute; right: 68px; bottom: 16px; z-index: 2; min-height: 44px; padding: 0 16px; border: 0; background: rgb(20 24 27 / .62); color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; } .hero__dica:disabled { pointer-events: none; } .hero__dica:not(:disabled):hover { background: #14181b; }
+.hero__pausa { position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 44px; height: 44px; border: 0; background: rgb(20 24 27 / .62); cursor: pointer; display: grid; place-items: center; } .hero__pausa:hover { background: #14181b; }
+.hero__zoom { position: absolute; right: 16px; bottom: 68px; z-index: 2; display: grid; gap: 2px; } .hero__zoom button { width: 44px; height: 44px; border: 0; background: rgb(20 24 27 / .62); color: #fff; font: 600 24px/1 inherit; font-family: inherit; cursor: pointer; } .hero__zoom button:hover:not(:disabled) { background: #14181b; } .hero__zoom button:disabled { color: rgb(255 255 255 / .45); cursor: default; }
+.hero__pausa[hidden], .hero__dica[hidden], .hero__zoom[hidden] { display: none; }
+.hero__pausa i { width: 14px; height: 16px; border: solid #fff; border-width: 0 4px; } .hero__pausa[data-estado=parado] i { width: 0; height: 0; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: #fff; margin-left: 3px; }
+/* de perto, o texto sai da frente do pintor (no celular ele já fica embaixo da cena) */
+.hero__texto { transition: opacity .35s, visibility .35s; } @media (min-width: 901px) { .hero.de-perto .hero__texto { opacity: 0; visibility: hidden; } }
+@media (max-width: 900px) {
+  .hero { height: auto; min-height: 0; display: flex; flex-direction: column-reverse; background: #fff; } .hero__palco { position: relative; inset: auto; height: min(88vw, 58svh); min-height: 320px; } .hero__pausa, .hero__dica { bottom: 44px; } .hero__pausa, .hero__zoom { right: 12px; } .hero__zoom { bottom: 96px; } .hero__dica { right: 64px; }
+  .hero__texto { width: auto; height: auto; margin: 0; padding: 40px 20px 20px; }
+}

@@ -1,0 +1,7 @@
+.rodape { background: var(--noite); color: #fff; padding: 72px 20px 60px; display: grid; justify-items: center; gap: 48px; }
+.rodape__contato { width: min(100%, 1040px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; } .rodape__contato li { display: flex; align-items: center; gap: 12px; overflow-wrap: anywhere; } .rodape__contato svg { width: 24px; height: 24px; flex: none; } .rodape__contato a { text-decoration: none; } .rodape__contato a[href]:hover { text-decoration: underline; }
+.rodape__form { width: min(100%, 560px); display: grid; justify-items: center; gap: 16px; } .rodape__form label { font-size: 1.25rem; font-weight: 700; } .rodape__form input { width: 100%; height: 52px; padding: 0 18px; border: 0; border-radius: 0; font: inherit; color: var(--tinta); background: #fff; } .rodape__form input::placeholder { color: #62696f; } .rodape__form p { min-height: 1.65em; text-align: center; }
+.rodape__rede { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--noite); } .rodape__rede:not([href]) { display: none; } .rodape__rede svg { width: 26px; height: 26px; }
+.rodape :focus-visible { outline-color: #8fd3ea; }
+.credito { padding: 18px 20px; text-align: center; font-size: .9rem; }
+@media (max-width: 700px) { .rodape__contato { flex-direction: column; align-items: flex-start; } }

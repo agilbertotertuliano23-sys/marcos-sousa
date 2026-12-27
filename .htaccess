@@ -1,0 +1,19 @@
+Options -Indexes
+DirectoryIndex index.html
+AddType model/gltf-binary .glb
+AddType application/wasm .wasm
+AddType image/webp .webp
+<FilesMatch "\.(md|gitignore)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json application/wasm model/gltf-binary application/octet-stream
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|glb|bin|wasm)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
