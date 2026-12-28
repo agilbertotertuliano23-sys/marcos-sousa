@@ -7,6 +7,7 @@ import { criaLuz } from './luz.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { carregaMarcos, montaMarcos, IMAGENS } from './marcos.js';
 import { carregaMoveis } from './ambiente/moveis.js';
+import { pega, imagem, cuida } from './pacote.js';
 import { passada, CICLO, PASSO } from './tinta.js';
 
 // AgX com um pouco mais de contraste e cor (equivale ao "Medium High Contrast" do Blender)
@@ -14,23 +15,19 @@ T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragmen
   'color = agxDefaultContrastApprox( color ); color = pow( max( color, vec3( 0.0 ) ), vec3( 1.22 ) ); color = mix( vec3( dot( color, vec3( .2126, .7152, .0722 ) ) ), color, 1.10 );');
 
 async function ambiente(r, url) {
-  const px = new Uint16Array(await (await fetch(url)).arrayBuffer()), t = new T.DataTexture(px, 256, 128, T.RGBAFormat, T.HalfFloatType, T.EquirectangularReflectionMapping, T.RepeatWrapping, T.ClampToEdgeWrapping, T.LinearFilter, T.LinearFilter);
+  const px = new Uint16Array(await pega(url)), t = new T.DataTexture(px, 256, 128, T.RGBAFormat, T.HalfFloatType, T.EquirectangularReflectionMapping, T.RepeatWrapping, T.ClampToEdgeWrapping, T.LinearFilter, T.LinearFilter);
   t.needsUpdate = true; const pm = new T.PMREMGenerator(r), e = pm.fromEquirectangular(t).texture; pm.dispose(); t.dispose(); return e;
 }
 // no celular as imagens de 4096 px ocupariam memória à toa: ali o boneco aparece pequeno
-function cabe(t, limite = innerWidth < 800 ? 2048 : 4096) {
-  const { width: w, height: h } = t.image; if (Math.max(w, h) <= limite) return;
-  const c = document.createElement('canvas'), k = limite / Math.max(w, h); c.width = Math.round(w * k); c.height = Math.round(h * k);
-  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(t.image, 0, 0, c.width, c.height); t.image = c;
-}
+const LIMITE = () => innerWidth < 800 ? 2048 : 4096;
 export async function criaPintor(canvas, { base = '.', progresso = () => {}, dprMax = 2, sombra = 2048 } = {}) {
-  const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); cuida(canvas);
   r.setPixelRatio(Math.min(devicePixelRatio, dprMax)); r.toneMapping = T.AgXToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
-  const D = `${base}/assets/3d/`, lt = new T.TextureLoader(), draco = new DRACOLoader().setWorkerLimit(2).setDecoderPath(`${base}/vendor/draco/`), gl = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder); let prontos = 0;
+  const D = `${base}/assets/3d/`, draco = new DRACOLoader().setWorkerLimit(2).setDecoderPath(`${base}/vendor/draco/`), gl = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder); let prontos = 0;
   const total = 6 + PECAS.length + Object.values(IMAGENS).flat().length;
-  const conta = p => p.then(v => { progresso(++prontos / total); return v; }), tex = (n, cor) => conta(lt.loadAsync(`${D}${n}.webp`)).then(t => { cabe(t); t.flipY = false; t.anisotropy = 8; t.colorSpace = cor ? T.SRGBColorSpace : T.NoColorSpace; return t; });
+  const conta = p => p.then(v => { progresso(++prontos / total); return v; }), tex = (n, cor) => conta(imagem(`${D}${n}.webp`, LIMITE())).then(t => { t.flipY = false; t.anisotropy = 8; t.colorSpace = cor ? T.SRGBColorSpace : T.NoColorSpace; return t; });
   const [dados, marcos, sala, moveis, env, salas] = await Promise.all([
-    conta(fetch(`${D}cena.json`).then(x => x.json())), carregaMarcos({ loadAsync: u => conta(gl.loadAsync(u)) }, tex, D), conta(gl.loadAsync(`${D}sala.glb`)), carregaMoveis(D,tex), conta(ambiente(r, `${D}ambiente.bin`)),
+    conta(fetch(`${D}cena.json`).then(x => x.json())), carregaMarcos({ loadAsync: u => conta(pega(u).then(b => gl.parseAsync(b, D))) }, tex, D), conta(gl.loadAsync(`${D}sala.glb`)), carregaMoveis(D,tex), conta(ambiente(r, `${D}ambiente.bin`)),
     Promise.all(PECAS.map(async n => [n, await tex(n==='Carvalho'?'carvalho':`sala_${n.toLowerCase()}`, true)]))]);
   draco.dispose();
   return montaPintor({r,dados,marcos,sala,moveis,env,salas,sombra});

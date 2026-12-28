@@ -6,10 +6,9 @@
 <title>Marcos Pintura | Pintura de casas, escritórios e hotéis</title>
 <meta name="description" content="Pintura de casas, escritórios e hotéis. Conte o que você quer pintar e peça um orçamento.">
 <meta name="theme-color" content="#1780a1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sen:wght@400;600;700;800&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="assets/fontes/sen.woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/topo.css"><link rel="stylesheet" href="css/hero.css"><link rel="stylesheet" href="css/secoes.css"><link rel="stylesheet" href="css/carrossel.css"><link rel="stylesheet" href="css/rodape.css">
-<link rel="preload" as="image" href="assets/hero/capa-v4.webp">
+<link rel="preload" as="image" href="assets/hero/capa-v5.webp" media="(min-width: 901px), (orientation: landscape)"><link rel="preload" as="image" href="assets/hero/capa-cel-v5.webp" media="(max-width: 900px) and (orientation: portrait)">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -22,20 +21,21 @@
   </ul>
   <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
   <nav id="menu" class="menu" aria-label="Principal" hidden>
-    <a href="#inicio">Início</a><a href="modelo.html">Pintar em 3D</a><a href="modelo.html?vista=maquete">Maquete</a><a href="#servicos">O que fazemos</a><a href="#sobre">Sobre</a><a href="#alguns-servicos">Alguns serviços</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
+    <a href="#inicio">Início</a><a class="so-grande" href="modelo.html">Pintar em 3D</a><a href="modelo.html?vista=maquete">Maquete</a><a href="#servicos">O que fazemos</a><a href="#sobre">Sobre</a><a href="#alguns-servicos">Alguns serviços</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
   </nav>
 </header>
 
 <main id="conteudo">
 <section class="hero" id="inicio" aria-label="Apresentação">
   <div class="hero__palco" id="palco-hero">
-    <img src="assets/hero/capa-v4.webp" width="1600" height="800" alt="Marcos de boné branco passando tinta azul-petróleo com o rolo ao lado da janela com persiana de bambu" fetchpriority="high">
+    <picture><source media="(max-width: 900px) and (orientation: portrait)" srcset="assets/hero/capa-cel-v5.webp" width="720" height="640"><img src="assets/hero/capa-v5.webp" width="1600" height="800" alt="Marcos de boné branco passando tinta azul-petróleo com o rolo ao lado da janela com persiana de bambu" fetchpriority="high"></picture>
+    <video muted autoplay loop playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true"><source media="(max-width: 900px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" src="assets/hero/pintando-cel-v5.mp4" type="video/mp4"><source media="(prefers-reduced-motion: no-preference)" src="assets/hero/pintando-v5.mp4" type="video/mp4"></video>
     <canvas tabindex="0" role="img" aria-label="Cena 3D do pintor trabalhando. Arraste ou use as setas do teclado para girar."></canvas>
   </div>
   <div class="hero__texto" aria-live="polite">
     <h1><span>Nós pintamos</span> <strong data-hero="titulo">a sua casa</strong></h1>
     <p data-hero="texto">Sala, quarto, fachada ou muro. Você escolhe a cor, e a parede fica lisa, coberta por igual e com o canto bem recortado.</p>
-    <p class="hero__botoes"><a class="botao botao--vermelho" href="modelo.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="16" height="6.5" rx="1.5"/><path d="M18 6h3v6H11v3"/><rect x="9.3" y="15" width="3.4" height="6.6" rx="1"/></svg>Pintar em 3D</a><a class="botao" href="#contato" data-zap="Olá, Marcos! Quero um orçamento de pintura.">Fale com o Marcos</a></p>
+    <p class="hero__botoes"><a class="botao botao--vermelho so-grande" href="modelo.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="16" height="6.5" rx="1.5"/><path d="M18 6h3v6H11v3"/><rect x="9.3" y="15" width="3.4" height="6.6" rx="1"/></svg>Pintar em 3D</a><a class="botao" href="#contato" data-zap="Olá, Marcos! Quero um orçamento de pintura.">Fale com o Marcos</a></p>
     <div class="hero__visitas"><a href="modelo.html?vista=maquete">Ver maquete</a><a href="modelo.html?vista=rosto">Ver personagem</a><a href="#servicos">Serviços</a></div>
   </div>
   <div class="setas hero__setas">
@@ -125,8 +125,7 @@
   <symbol id="i-predio" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M14 58V14h36v44M20 14V7h24v7M6 58h52M26 58V46h12v12"/><path d="M22 22h5v5h-5zM37 22h5v5h-5zM22 34h5v5h-5zM37 34h5v5h-5z"/></g></symbol>
   <symbol id="i-hotel" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 58V6h30v52M36 24h22v34M3 58h58M16 58V47h10v11M44 58V48h7v10"/><path d="M14 14h4v5h-4zM25 14h4v5h-4zM14 25h4v5h-4zM25 25h4v5h-4zM14 36h4v5h-4zM25 36h4v5h-4zM43 32h3v4h-3zM50 32h3v4h-3zM43 40h3v3h-3zM50 40h3v3h-3z"/></g></symbol>
 </defs></svg>
-<script src="js/dados.js" defer></script><script src="js/site.js" defer></script><script src="js/carrossel.js" defer></script><script src="js/hero.js" defer></script>
+<script src="js/dados.js" defer></script><script src="js/site.js" defer></script><script src="js/carrossel.js" defer></script><script src="js/hero.js" defer></script><script src="js/abertura.js" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<script type="module" src="js/pintor/hero3d.js"></script>
 </body>
 </html>

@@ -3,6 +3,9 @@ DirectoryIndex index.html
 AddType model/gltf-binary .glb
 AddType application/wasm .wasm
 AddType image/webp .webp
+AddType video/mp4 .mp4
+AddType font/woff2 .woff2
+AddType application/octet-stream .glbz .binz
 <FilesMatch "\.(md|gitignore)$">
   Require all denied
 </FilesMatch>
@@ -13,7 +16,7 @@ AddType image/webp .webp
   <FilesMatch "\.(html|css|js|json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(webp|glb|bin|wasm)$">
+  <FilesMatch "\.(webp|glb|glbz|bin|binz|wasm|mp4|woff2)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>

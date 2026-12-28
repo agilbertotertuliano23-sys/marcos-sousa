@@ -1,10 +1,11 @@
 import * as T from 'three';
+import { pega } from '../pacote.js';
 
 // Atlas CC0 da Oficina de Maquetes. Uma célula por acabamento, 4 × 3.
 // O azul do mapa de detalhe contém a rugosidade. R e G são a normal tangente.
 export async function carregaMoveis(pasta, carrega) {
   const [itens, bin, atlas, detalhe] = await Promise.all([
-    fetch(pasta+'moveis.json').then(r=>r.json()), fetch(pasta+'moveis.bin').then(r=>r.arrayBuffer()),
+    fetch(pasta+'moveis.json').then(r=>r.json()), pega(pasta+'moveis.bin'),
     carrega('moveis_cor', true), carrega('moveis_relevo')
   ]);
   return {itens, bin, atlas, detalhe};

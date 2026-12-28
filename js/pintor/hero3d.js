@@ -3,12 +3,13 @@
 import * as T from 'three';
 import { criaPintor } from './cena.js';
 import { criaLente, ZOOM } from './lente.js';
+import { enviaImagens } from './pacote.js';
 import { CICLO, PASSO } from './tinta.js';
 
-const G = T.MathUtils.degToRad, LIM = { yaw: [G(-45), G(48)], pit: [G(-14), G(26)] }, INICIO = 48 / 24, SAIDA = .45, CIMA = new T.Vector3(0, 1, 0);      // a capa é o quadro 48
+const G = T.MathUtils.degToRad, LIM = { yaw: [G(-45), G(48)], pit: [G(-14), G(26)] }, INICIO = 110 / 24, SAIDA = .45, CIMA = new T.Vector3(0, 1, 0);      // a capa é o quadro 110
 const palco = document.querySelector('#palco-hero'), canvas = palco.querySelector('canvas'), pausa = document.querySelector('[data-hero-pausa]'), dica = document.querySelector('[data-hero-dica]'), zoom = document.querySelector('[data-hero-zoom]'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
 
-async function liga() {
+export async function liga() {
   const p = await criaPintor(canvas, { dprMax: 1.5, sombra: innerWidth < 900 ? 1024 : 2048 }), { camera, dados, r } = p, lente = criaLente(camera, p.homem, dados.camera.fovV);
   let yaw = 0, pit = 0, yawQ = 0, pitQ = 0, z = 1, zQ = 1, W = 0, H = 0, rodando = !calmo.matches, visivel = true, antes = 0, laco = 0, w = 0, h = 0; const pos = new T.Vector3(), dir = new T.Vector3(), lado = new T.Vector3(), K = new T.Vector3();
   const giro = new T.Quaternion(), giro2 = new T.Quaternion(), preso = (v, [a, b]) => Math.max(a, Math.min(b, v));
@@ -54,13 +55,12 @@ async function liga() {
   canvas.addEventListener('wheel', e => { if (!e.ctrlKey && document.activeElement !== canvas) return; const px = e.deltaY * (e.deltaMode ? 30 : 1); if (aproxima(Math.exp(-px * (e.ctrlKey ? .01 : .0016))) || e.ctrlKey) e.preventDefault(); }, { passive: false });
   mais.addEventListener('click', () => aproxima(1.35)); menos.addEventListener('click', () => aproxima(1 / 1.35));
   canvas.addEventListener('keydown', e => { if (e.key === '+' || e.key === '=' || e.key === '-') { e.preventDefault(); aproxima(e.key === '-' ? 1 / 1.2 : 1.2); return; } const m = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key]; if (m) { e.preventDefault(); gira(...m); } });
-  dica.addEventListener('click', () => { zQ = 1; gira(-yawQ, -pitQ); }); pausa.addEventListener('click', () => { rodando = !rodando; aplica(); }); calmo.addEventListener('change', () => { rodando = !calmo.matches; aplica(); });
+  dica.addEventListener('click', () => { zQ = 1; gira(-yawQ, -pitQ); }); calmo.addEventListener('change', () => { rodando = !calmo.matches; aplica(); });
 
-  new ResizeObserver(enquadra).observe(palco); enquadra(); p.tempo(INICIO); filma(); await r.compileAsync(p.cena, camera); p.desenha();
+  new ResizeObserver(enquadra).observe(palco); enquadra(); p.tempo(INICIO); filma(); await enviaImagens(r, p.cena); await r.compileAsync(p.cena, camera); p.desenha();
+  rodando = window.abertura.assume(); p.tempo(window.abertura.tempo()); filma(); p.desenha();      // entra no ponto em que o vídeo está
+  pausa.addEventListener('click', () => { rodando = !rodando; aplica(); });
   palco.classList.add('ao-vivo'); pausa.hidden = dica.hidden = zoom.hidden = false; gira(0, 0);
   new IntersectionObserver(e => { visivel = e[0].isIntersecting; aplica(); }).observe(palco); document.addEventListener('visibilitychange', aplica); aplica();
   window.pintor = p; window.hero3d = { gira, aproxima, estado: () => ({ yaw, pit, zoom: z, dpr: r.getPixelRatio(), t: p.agora(), rodando, laco: !!laco }), para: v => { rodando = !v; }, filma, enquadra, ja: () => { yaw = yawQ; pit = pitQ; z = zQ; filma(); p.desenha(); } };
 }
-// só começa depois que a página carregou; sem WebGL, fica a imagem de capa
-const comeca = () => liga().catch(e => { console.error('Cena 3D não abriu:', e); window.hero3dErro = String(e && e.stack || e); });
-if (document.readyState === 'complete') comeca(); else addEventListener('load', comeca, { once: true });

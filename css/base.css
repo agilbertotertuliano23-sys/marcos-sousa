@@ -1,3 +1,4 @@
+@font-face { font-family: "Sen"; src: url(../assets/fontes/sen.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
 :root {
   --azul: #1780a1; --azul-texto: #1d4e74; --vermelho: #e60000; --tinta: #16191c; --texto: #3a4147; --parede: #dcdcda; --noite: #252525;
   --margem: clamp(20px, 10.3vw, 220px); --fonte: "Sen", "Segoe UI", system-ui, sans-serif;
