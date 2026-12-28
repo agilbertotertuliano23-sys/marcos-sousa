@@ -6,11 +6,6 @@
 .sobre { display: grid; grid-template-columns: 51% 49%; min-height: clamp(420px, 41vw, 760px); background: var(--azul); color: #fff; }
 .sobre__texto { align-self: center; padding: 56px clamp(24px, 4vw, 80px) 56px calc(var(--margem) * .82); } .sobre h2 { color: #fff; } .sobre p { margin: 24px 0 26px; max-width: 56ch; } .sobre img { width: 100%; height: 100%; object-fit: cover; }
 
-.portfolio { position: relative; padding: 96px 0 100px; } .portfolio h2 { margin-left: 18%; text-transform: uppercase; }
-.portfolio__trilho { display: flex; gap: 1.6vw; margin: 44px 0 0 16%; padding-right: 1.6vw; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .portfolio__trilho::-webkit-scrollbar { display: none; }
-.portfolio__trilho li { flex: 0 0 26vw; scroll-snap-align: start; } .portfolio__trilho img { width: 100%; aspect-ratio: 1000 / 812; object-fit: cover; }
-.portfolio__setas { position: absolute; z-index: 1; left: calc(16% - 132px); bottom: calc(100px + 10.5vw - 28px); }
-
 .faixa { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(380px, 34vw, 640px); padding: 64px var(--margem); color: #fff; overflow: hidden; }
 .faixa img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; } .faixa::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(18 88 122 / .80); }
 .faixa div { max-width: 640px; } .faixa h2 { color: #fff; text-transform: uppercase; } .faixa p { margin: 20px 0 30px; max-width: 58ch; }
@@ -23,6 +18,5 @@
 @media (max-width: 900px) {
   .servicos { padding-block: 88px 64px; } .servicos ul { grid-template-columns: 1fr; gap: 44px; margin-top: 44px; } .servicos .seta { margin-top: 0; }
   .sobre { grid-template-columns: 1fr; } .sobre__texto { padding: 60px 20px; } .sobre img { height: 78vw; }
-  .portfolio { padding: 72px 0; } .portfolio h2 { margin: 0 20px; } .portfolio__trilho { margin: 32px 0 0; padding: 0 20px; gap: 14px; scroll-padding-left: 20px; } .portfolio__trilho li { flex-basis: 76vw; } .portfolio__setas { position: static; margin: 24px 20px 0; } .portfolio { display: flex; flex-direction: column; } .portfolio__trilho { order: 1; } .portfolio__setas { order: 2; }
   .clientes { padding-block: 72px; }
 }

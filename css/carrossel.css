@@ -1,0 +1,25 @@
+/* Alguns serviços: o card do meio fica maior e aceso; os outros passam menores ao lado. A posição vem de js/carrossel.js. */
+.carrossel { --largura: clamp(300px, 41vw, 700px); padding: 96px 0 84px; overflow: hidden; } .carrossel h2 { text-align: center; text-transform: uppercase; padding: 0 20px; }
+.carrossel__palco { display: flex; gap: 16px; margin-top: 44px; padding: 0 20px; overflow-x: auto; } .carrossel__palco li { position: relative; flex: none; width: var(--largura); } .carrossel__palco img { width: 100%; aspect-ratio: 1000 / 812; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.carrossel__palco li > div { padding: 18px 24px 20px; background: var(--azul); color: #fff; } .carrossel__palco h3 { font-size: clamp(1.1rem, 1.5vw, 1.45rem); line-height: 1.2; text-transform: uppercase; } .carrossel__palco p { margin-top: 5px; line-height: 1.45; }
+
+.carrossel.vivo .carrossel__palco { position: relative; display: block; height: calc(var(--largura) * .812 + 72px); margin-top: 16px; padding: 0; overflow: visible; cursor: grab; touch-action: pan-y; } .carrossel.vivo .carrossel__palco.puxando { cursor: grabbing; }
+.carrossel.vivo li { position: absolute; left: 50%; top: 50%; overflow: hidden; background: var(--azul); will-change: transform; } .carrossel.vivo li:not(.atual) { cursor: pointer; }
+.carrossel.vivo li::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #fff; opacity: calc((1 - var(--foco, 0)) * .5); pointer-events: none; }
+.carrossel.vivo li.atual { box-shadow: 0 24px 50px rgb(20 40 50 / .30); }
+.carrossel.vivo li > div { position: absolute; left: 0; bottom: 0; width: min(100%, 470px); transform: translateY(calc((1 - var(--foco, 0)) * 101%)); border-top: 5px solid var(--vermelho); }
+.carrossel__palco:focus-visible { outline-offset: -3px; }
+
+.carrossel__comando { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 26px; margin-top: 14px; padding: 0 20px; } .carrossel__comando[hidden] { display: none; }
+.carrossel__pontos { display: flex; } .carrossel__pontos button { position: relative; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; }
+.carrossel__pontos button::before, .carrossel__pontos button::after { content: ""; position: absolute; left: 4px; right: 4px; top: 20px; height: 5px; background: #c9ced1; } .carrossel__pontos button:hover::before { background: #8d979c; }
+.carrossel__pontos button::after { background: var(--azul); transform: scaleX(0); transform-origin: 0 50%; } .carrossel__pontos button[aria-current=true]::after { transform: none; }
+.carrossel[data-auto] .carrossel__pontos button[aria-current=true]::after { animation: enche var(--tempo) linear both; } .carrossel[data-parado] .carrossel__pontos button::after { animation-play-state: paused !important; }
+@keyframes enche { from { transform: scaleX(0); } }
+.carrossel__pausa { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: var(--tinta); cursor: pointer; } .carrossel__pausa:hover { background: var(--azul); }
+.carrossel__pausa i { width: 14px; height: 16px; border: solid #fff; border-width: 0 4px; } .carrossel__pausa[aria-pressed=true] i { width: 0; height: 0; border: solid transparent; border-width: 9px 0 9px 15px; border-left-color: #fff; margin-left: 3px; }
+@media (max-width: 900px) {
+  .carrossel { --largura: min(74vw, 460px); padding: 72px 0 60px; } .carrossel__palco img { aspect-ratio: 1 / 1.08; } .carrossel.vivo .carrossel__palco { height: calc(var(--largura) * 1.08 + 64px); }
+  .carrossel__palco img[src*=paredes], .carrossel__palco img[src*=escritorio] { object-position: 0 50%; }      /* o Marcos fica à esquerda do quadro */
+  .carrossel__palco li > div { padding: 14px 18px 16px; } .carrossel__pontos { width: 100%; justify-content: center; }
+}

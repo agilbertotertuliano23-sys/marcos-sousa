@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1780a1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sen:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/topo.css"><link rel="stylesheet" href="css/hero.css"><link rel="stylesheet" href="css/secoes.css"><link rel="stylesheet" href="css/rodape.css">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/topo.css"><link rel="stylesheet" href="css/hero.css"><link rel="stylesheet" href="css/secoes.css"><link rel="stylesheet" href="css/carrossel.css"><link rel="stylesheet" href="css/rodape.css">
 <link rel="preload" as="image" href="assets/hero/capa-v4.webp">
 </head>
 <body>
@@ -22,7 +22,7 @@
   </ul>
   <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
   <nav id="menu" class="menu" aria-label="Principal" hidden>
-    <a href="#inicio">Início</a><a href="modelo.html">Pintar em 3D</a><a href="modelo.html?vista=maquete">Maquete</a><a href="#servicos">O que fazemos</a><a href="#sobre">Sobre</a><a href="#portfolio">Portfólio</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
+    <a href="#inicio">Início</a><a href="modelo.html">Pintar em 3D</a><a href="modelo.html?vista=maquete">Maquete</a><a href="#servicos">O que fazemos</a><a href="#sobre">Sobre</a><a href="#alguns-servicos">Alguns serviços</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
   </nav>
 </header>
 
@@ -64,18 +64,23 @@
   <img src="assets/fotos/sobre.webp" width="1240" height="1050" loading="lazy" alt="Rolo com tinta azul subindo por uma parede branca">
 </section>
 
-<section class="portfolio" id="portfolio">
-  <h2>Nosso portfólio</h2>
-  <div class="setas portfolio__setas">
-    <button type="button" data-carrossel="-1" aria-label="Fotos anteriores"><svg aria-hidden="true"><use href="#i-volta"/></svg></button><button type="button" data-carrossel="1" aria-label="Próximas fotos"><svg aria-hidden="true"><use href="#i-vai"/></svg></button>
-  </div>
-  <ul class="portfolio__trilho" tabindex="0" aria-label="Fotos do portfólio">
-    <li><img src="assets/fotos/cores.webp" width="1000" height="812" loading="lazy" alt="Três faixas de tinta, verde, vermelha e laranja, cada uma com seu rolo"></li>
-    <li><img src="assets/fotos/latas.webp" width="1000" height="812" loading="lazy" alt="Latas de tinta abertas em várias cores, vistas de cima"></li>
-    <li><img src="assets/fotos/rolo.webp" width="1000" height="812" loading="lazy" alt="Rolo branco de cabo vermelho encostado em parede clara"></li>
-    <li><img src="assets/fotos/casa.webp" width="1000" height="812" loading="lazy" alt="Pintor aplicando tinta terracota"></li>
-    <li><img src="assets/fotos/maos.webp" width="1000" height="812" loading="lazy" alt="Mãos segurando o cabo do rolo diante de uma parede verde"></li>
+<section class="carrossel" id="alguns-servicos" aria-labelledby="titulo-carrossel">
+  <h2 id="titulo-carrossel">Alguns serviços</h2>
+  <ul class="carrossel__palco" tabindex="0" aria-label="Serviços. Use as setas do teclado para trocar.">
+    <li><img src="assets/fotos/servico-paredes.webp" width="1200" height="974" loading="lazy" draggable="false" alt="Marcos de boné branco passando tinta terracota no alto da parede com o rolo"><div><h3>Pintura de paredes</h3><p>Cor lisa, coberta por igual, do rodapé ao teto.</p></div></li>
+    <li><img src="assets/fotos/cores.webp" width="1000" height="812" loading="lazy" draggable="false" alt="Três faixas de tinta, verde, vermelha e laranja, cada uma com seu rolo"><div><h3>Escolha da cor</h3><p>Você escolhe o tom, e a parede recebe a cor por igual.</p></div></li>
+    <li><img src="assets/fotos/servico-escritorio.webp" width="1200" height="974" loading="lazy" draggable="false" alt="Marcos pintando a parede de uma sala de azul-ardósia, ao lado de uma mesa de trabalho"><div><h3>Escritórios e lojas</h3><p>Serviço dividido por ambiente, nas cores da sua marca.</p></div></li>
+    <li><img src="assets/fotos/rolo.webp" width="1000" height="812" loading="lazy" draggable="false" alt="Rolo branco de cabo vermelho encostado em parede clara"><div><h3>Preparo da parede</h3><p>Lixar, corrigir furos e trincas e passar o selador.</p></div></li>
+    <li><img src="assets/fotos/servico-acabamento.webp" width="1200" height="974" loading="lazy" draggable="false" alt="Rolo com tinta verde-oliva deixando a borda da faixa na parede"><div><h3>Demãos e acabamento</h3><p>Tempo de secagem respeitado entre uma demão e outra.</p></div></li>
+    <li><img src="assets/fotos/latas.webp" width="1000" height="812" loading="lazy" draggable="false" alt="Latas de tinta abertas em várias cores, vistas de cima"><div><h3>Casas, hotéis e pousadas</h3><p>Quartos, corredores, fachada e áreas comuns.</p></div></li>
   </ul>
+  <div class="carrossel__comando" hidden>
+    <div class="carrossel__pontos"></div>
+    <div class="setas">
+      <button type="button" data-carrossel="-1" aria-label="Serviço anterior"><svg aria-hidden="true"><use href="#i-volta"/></svg></button><button type="button" data-carrossel="1" aria-label="Próximo serviço"><svg aria-hidden="true"><use href="#i-vai"/></svg></button>
+    </div>
+    <button class="carrossel__pausa" type="button" aria-label="Pausar o carrossel"><i></i></button>
+  </div>
 </section>
 
 <section class="faixa">
