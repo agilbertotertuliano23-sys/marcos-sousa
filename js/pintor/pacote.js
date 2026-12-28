@@ -30,8 +30,15 @@ export async function imagem(url, limite) {
   const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(t.image, 0, 0, c.width, c.height); t.image = c; return t;
 }
 
-// manda as imagens para a placa de vídeo uma por vez, com um respiro entre elas
+// Só interrompe o envio para a placa de vídeo quando o lote passa de 6 ms.
 export async function enviaImagens(r, cena) {
   const vistas = new Set(); cena.traverse(o => { for (const m of [o.material].flat()) if (m) for (const v of Object.values(m)) if (v?.isTexture && v.image) vistas.add(v); });
-  for (const t of vistas) { r.initTexture(t); await new Promise(ok => setTimeout(ok, 0)); }
+  let inicio = performance.now();
+  for (const t of vistas) {
+    r.initTexture(t);
+    if(performance.now()-inicio>6) {
+      await new Promise(ok=>setTimeout(ok,0));
+      inicio = performance.now();
+    }
+  }
 }

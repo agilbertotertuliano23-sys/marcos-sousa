@@ -3,12 +3,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pinte a sala · Marcos Pintura</title>
-<link rel="stylesheet" href="css/modelo.css"><link rel="stylesheet" href="css/jogo.css">
+<link rel="preload" as="image" fetchpriority="high" href="assets/hero/capa-cel-v6.webp" media="(max-width: 900px) and (orientation: portrait)">
+<link rel="preload" as="image" fetchpriority="high" href="assets/hero/capa-v6.webp" media="(min-width: 901px), (orientation: landscape)">
+<link rel="stylesheet" href="css/modelo.css?v=6"><link rel="stylesheet" href="css/jogo.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<link rel="modulepreload" href="vendor/three.core.min.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="vendor/addons/controls/OrbitControls.js">
+<link rel="modulepreload" href="js/pintor/cena.js">
 </head>
 <body>
 <canvas id="cena" tabindex="0" aria-label="Marcos pintando uma sala em 3D. Segure a barra de espaço ou toque na parede para pintar."></canvas>
-<p id="carga" role="status">Preparando a sala… <b>0%</b></p>
+<div id="carga" role="status"><span>Preparando a sala</span> <b>0%</b></div>
 <aside id="inspetor" hidden>
 <a class="retorno" href="modelo.html">Voltar à sala</a>
 <header><h1>Pintor 3D</h1><p id="ficha"></p></header>

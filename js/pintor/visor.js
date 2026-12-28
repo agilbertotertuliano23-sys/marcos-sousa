@@ -5,13 +5,13 @@ import { criaPintor } from './cena.js';
 
 const $ = s => document.querySelector(s), canvas = $('#cena'), carga = $('#carga');
 try {
-  const p = await criaPintor(canvas, { progresso: v => { carga.lastElementChild.textContent = Math.round(Math.min(1, v) * 100) + '%'; } });
+  const p = await criaPintor(canvas, { inspecao:true, progresso: v => { carga.lastElementChild.textContent = Math.round(Math.min(1, v) * 100) + '%'; } });
   const C = p.dados.camera, H = p.homem, mais = (a, b) => a.map((x, i) => x + b[i]);
   const params = new URLSearchParams(location.search), inicial = params.get('vista');
   const detalhaRosto = nome => nome === 'rosto' || nome === 'perfil';
   const abreRosto = detalhaRosto(inicial);
   // instante de referência das vistas: cabeça erguida, rolo já acima do rosto
-  const REFERENCIA = 54 / p.dados.fps;
+  const REFERENCIA = 2.58;
   p.tempo(REFERENCIA);
   const onde0 = o => o.getWorldPosition(new T.Vector3()).toArray(), Q = { cabeca: onde0(H.cabeca), mao_frente: onde0(H.mao), quadril: onde0(H.quadril) };
   const olhos = H.olhos[0].position.clone().add(H.olhos[1].position).multiplyScalar(.5);
@@ -23,7 +23,7 @@ try {
     rosto: [naCabeca(.10, .02, .66), naCabeca(0, -.02, -.06), 36, H.cabeca],
     perfil: [naCabeca(-.66, .01, .06), naCabeca(0, -.02, -.08), 36, H.cabeca],
     maos: [mais(Q.mao_frente, [.62, .12, .62]), mais(Q.mao_frente, [0, -.03, .02]), 30, H.mao], corpo: [mais(Q.quadril, [2.7, .35, 1.5]), mais(Q.quadril, [-.05, -.05, -.25]), 42] };
-  carga.hidden = true; $('#ficha').textContent = `${Math.round(p.faces / 1000)} mil faces, ${p.corpo.skeleton.bones.length} ossos, dedos e olhos articulados`;
+  $('#ficha').textContent = `${Math.round(p.faces / 1000)} mil faces, ${p.corpo.skeleton.bones.length} ossos, dedos e olhos articulados`;
   const orb = new OrbitControls(p.camera, canvas); orb.enableDamping = true; orb.dampingFactor = .08; orb.minDistance = .35; orb.maxDistance = 6; orb.maxPolarAngle = Math.PI * .52; orb.target.set(...C.alvo); orb.update();
   let rodando = !abreRosto && !matchMedia('(prefers-reduced-motion: reduce)').matches, viagem = null, antes = performance.now(), osso = null; const onde = new T.Vector3(), foi = new T.Vector3(); $('#pausa').textContent = rodando ? 'Pausar' : 'Continuar';
   const ossos = new T.SkeletonHelper(p.raiz); ossos.visible = false; ossos.material.depthTest = false; ossos.renderOrder = 5; p.cena.add(ossos);
@@ -48,6 +48,11 @@ try {
   });
   if (params.get('relevo') === '1') $('#relevo').click();
   chave('#malha', v => p.malhas.forEach(m => { m.material.wireframe = v; })); chave('#ossos', v => { ossos.visible = v; });
+  p.prepara();
+  await p.r.compileAsync(p.cena,p.camera);
+  p.desenha();
+  carga.hidden=true;
+  antes=performance.now();
   p.r.setAnimationLoop(agora => {
     const dt = Math.min(.05, (agora - antes) / 1000); antes = agora; if (rodando) p.passo(Math.max(0, dt));
     if (osso) { osso.getWorldPosition(onde); const d = onde.clone().sub(foi); foi.copy(onde); p.camera.position.add(d); orb.target.add(d); if (viagem) for (const k of ['p0', 'a0', 'p1', 'a1']) viagem[k].add(d); }

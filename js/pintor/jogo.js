@@ -1,6 +1,6 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { criaPintor } from './cena.js';
-import { limitaOrbita, enquadraJogo } from './cameras.js';
+import { limitaOrbita, enquadraJogo, detalheAutomatico } from './cameras.js';
 import { CORES, DURACAO, CICLO } from './tinta.js';
 
 export async function iniciarJogo(params,carga) {
@@ -48,7 +48,7 @@ export async function iniciarJogo(params,carga) {
     if(orb.enabled) {
       orb.enableDamping=false; orb.update(); orb.enableDamping=true;
     }
-    const alvo=enquadraJogo(p,modo,quadro);
+    const alvo=enquadraJogo(p,modo,quadro,automatica);
     if(orb.enabled) {
       orb.target.copy(alvo);
       orb.update();
@@ -81,15 +81,17 @@ export async function iniciarJogo(params,carga) {
     quadro=Math.min(DURACAO,quadro+dt*p.dados.fps);
     p.pintar(quadro);
     // Planos de detalhe durante as passadas. Escolher uma câmera fixa a vista.
-    const detalhe=(quadro>=124&&quadro<186)||(quadro>=310&&quadro<366);
+    const detalhe=detalheAutomatico(quadro)>=.5;
     const prevista=detalhe?'rolo':'pintor';
     if(automatica&&modo!==prevista) camera(prevista);
-    else if(!orb.enabled) enquadraJogo(p,modo,quadro);
+    else if(!orb.enabled) enquadraJogo(p,modo,quadro,automatica);
     if(terminou()) parar();
     else {
       const pc=Math.floor(100*quadro/DURACAO);
-      $('#percentual').textContent=pc+'%';
-      ui.style.setProperty('--porcao',pc+'%');
+      if($('#percentual').textContent!==pc+'%'){
+        $('#percentual').textContent=pc+'%';
+        ui.style.setProperty('--porcao',pc+'%');
+      }
     }
     sujo=true;
   }

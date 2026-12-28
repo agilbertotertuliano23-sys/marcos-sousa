@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { DURACAO } from './tinta.js';
+import { CICLO, DURACAO } from './tinta.js';
 
 const v=new T.Vector3();
 const rad=T.MathUtils.degToRad;
@@ -32,8 +32,23 @@ export function tomada(p,modo,aspecto,quadro) {
   return {pos,alvo,fov};
 }
 
-export function enquadraJogo(p,modo,quadro) {
-  const {pos,alvo,fov}=tomada(p,modo,p.camera.aspect,quadro);
+// A mão entra em detalhe só depois que o rolo troca de faixa.
+// Ao soltar o botão a câmera fica na mesma posição do movimento.
+export function detalheAutomatico(quadro) {
+  const aproxima=(de,ate)=>T.MathUtils.smootherstep(quadro,de-9,de+9) *
+    (1-T.MathUtils.smootherstep(quadro,ate-10,ate+10));
+  return aproxima(2*CICLO,3*CICLO)+aproxima(5*CICLO,6*CICLO-10);
+}
+
+export function enquadraJogo(p,modo,quadro,automatica=false) {
+  const mistura=automatica && (modo==='pintor'||modo==='rolo') ? detalheAutomatico(quadro) : null;
+  let {pos,alvo,fov}=tomada(p,mistura===null ? modo : 'pintor',p.camera.aspect,quadro);
+  if(mistura>0){
+    const perto=tomada(p,'rolo',p.camera.aspect,quadro);
+    pos.lerp(perto.pos,mistura);
+    alvo.lerp(perto.alvo,mistura);
+    fov=T.MathUtils.lerp(fov,perto.fov,mistura);
+  }
   p.camera.position.copy(pos);
   p.camera.lookAt(alvo);
   p.camera.fov=fov;

@@ -36,23 +36,46 @@ const pintura = `
   float cobertura = mix(faixa,1.,arremate);
   float perto = smoothstep(anterior-.080,anterior-.066,borda);
   float molhado = nova*perto*(1.-arremate);
+  // Segunda demão na abertura. O reflexo segue o contato e vai assentando na faixa anterior.
+  vec2 d = p - contato;
+  float trilha = 1.-smoothstep(.106,.117,abs(d.x)+.006*(fibra-.5));
+  float frescor = trilha * exp(-abs(d.y)*2.45) * (1.-arremate);
+  float sombraRolo = (1.-smoothstep(.09,.156,abs(d.x-.003))) * exp(-abs(d.y+.018)*31.);
+  float ida = smoothstep(.02,.14,p.x-1.424);
+  float passada = mix(1.-umidade,umidade,ida);
+  float rastro = 1.-smoothstep(.0,.012,abs(d.x)-.107);
+  float alturaNova = smoothstep(-.015,.01,d.y+(gr.r-.5)*.017);
+  float verniz = smoothstep(1.19,1.242,p.x) * (.22*passada + .78*rastro*alturaNova*passada);
+  molhado = mix(molhado,verniz,repassa);
+  molhado = max(molhado,frescor) * cobertura;
   float junta = smoothstep(.472,.50,abs(fract((p.x-.065)/.15)-.5));
   float tom = 1. + .125*(fibra-.5) + .13*(gr.r-.5) + .15*(manchas-.5)
-    - .068*junta - .13*molhado;
+    - .034*junta - .18*molhado;
   float brilho = exp(-dot((p-vec2(.57,1.63))*vec2(1.85,2.23),
                            (p-vec2(.57,1.63))*vec2(1.85,2.23)));
   float canto = .72+.28*smoothstep(0.,.36,min(p.y,p.x));
   vec3 base = vec3(.58,.457,.298) * (1.+(manchas-.5)*.32 + .15*(gr.r-.5));
-  diffuseColor.rgb = mix(base, tinta*tom, cobertura) * canto * (1.+.44*brilho);
+  // A primeira demão ainda é mais clara no limite externo da pintura.
+  float fundo = smoothstep(1.334,1.349,borda) * (1.-molhado);
+  float retorno = smoothstep(1.448,1.461,borda);
+  tom += repassa * fundo * mix(.31,.65,retorno);
+  vec3 demao = mix(tinta*tom,base, .16*repassa*retorno*fundo);
+  // Faixa suave de luz rasante projetada pela persiana de bambu.
+  float altura = p.y+.29*p.x;
+  float luz = smoothstep(.04,.18,altura-.76)*(1.-smoothstep(1.85,2.16,altura));
+  luz *= 1.-smoothstep(.1,1.59,p.x);
+  float veneziana = .68+.32*sin(altura*79.)*(1.-smoothstep(.01,.045,fwidth(altura)));
+  vec3 sol = vec3(.44,.33,.18)*luz*veneziana;
+  diffuseColor.rgb = mix(base, demao, cobertura) * canto * (1.+.37*brilho+sol) * (1.-.52*sombraRolo);
 `;
 
 // Ruído determinístico com três escalas. Uma textura repetida dá relevo ao reboco.
-function reboco() {
-  const n=512, rgba=new Uint8Array(n*n*4);
+function reboco(n) {
+  const rgba=new Uint8Array(n*n*4);
   let seed=917;
   const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
   const noise=Float32Array.from({length:n*n},rand);
-  const at=(i,j)=>noise[(i & 511)+(j & 511)*n];
+  const at=(i,j)=>noise[(i & (n-1))+(j & (n-1))*n];
   function interp(x,y) {
     const i=Math.floor(x), j=Math.floor(y);
     const u=x-i, v=y-j;
@@ -73,19 +96,20 @@ function reboco() {
   return tex;
 }
 
-export function criaTinta(cena) {
-  const grao=reboco();
+export function criaTinta(cena,leve) {
+  const grao=reboco(leve ? 256 : 512);
   grao.repeat.set(3.1,3.7);
   const u={tinta:{value:new T.Color(CORES[0][1])}, anterior:{value:BORDA}, direita:{value:BORDA},
-    frente:{value:2.25}, arremate:{value:0}, grao:{value:grao}};
+    frente:{value:2.25}, arremate:{value:0}, grao:{value:grao},
+    contato:{value:new T.Vector2()}, repassa:{value:0}, umidade:{value:0}};
   const mat=new T.MeshStandardMaterial({bumpMap:grao,bumpScale:.00061});
   mat.onBeforeCompile = shader => {
     Object.assign(shader.uniforms,u);
     shader.vertexShader='varying vec2 paredeXY;\n'+shader.vertexShader
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nparedeXY=(modelMatrix * vec4(position,1.)).xy;');
-    shader.fragmentShader='varying vec2 paredeXY; uniform vec3 tinta; uniform float anterior, direita, frente, arremate; uniform sampler2D grao;\n'+shader.fragmentShader
+    shader.fragmentShader='varying vec2 paredeXY; uniform vec3 tinta; uniform vec2 contato; uniform float anterior, direita, frente, arremate, repassa, umidade; uniform sampler2D grao;\n'+shader.fragmentShader
       .replace('#include <map_fragment>',pintura)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(.86,.53-.10*molhado,cobertura);');
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(.86,.60-.24*molhado,cobertura);');
   };
   const parede = new T.Mesh(new T.PlaneGeometry(2.36,2.75),mat);
   parede.name = 'Parede de pintura';
@@ -93,14 +117,22 @@ export function criaTinta(cena) {
   parede.receiveShadow = true;
   cena.add(parede);
   const liquido = new T.MeshStandardMaterial({color:CORES[0][1],roughness:.21});
-  const manga = new T.MeshStandardMaterial({color:CORES[0][1], roughness:.87, normalScale:new T.Vector2(.46,.46)});
+  const manga = new T.MeshStandardMaterial({color:CORES[0][1], roughness:.78, bumpMap:grao,bumpScale:.00042});
   return {parede,liquido,manga,
     cor(i) {
       u.tinta.value.set(CORES[i][1]);
       liquido.color.copy(u.tinta.value);
       manga.color.copy(u.tinta.value).multiplyScalar(.78);
     },
-    aplica({faixa,fase,acabamento},rolo) {
+    aplica({faixa,fase,acabamento,retoque},rolo) {
+      u.contato.value.set(rolo.x,rolo.y);
+      u.repassa.value=retoque===undefined ? 0 : 1;
+      if(retoque!==undefined){
+        u.umidade.value=.5+.5*Math.sin(Math.PI*(retoque-4)/CICLO);
+        u.anterior.value=u.direita.value=1.573;
+        u.frente.value=u.arremate.value=0;
+        return;
+      }
       // o rolo anda para o lado lá em cima, desce molhando a parede e sobe pela mesma faixa
       u.anterior.value=BORDA+faixa*PASSO;
       u.direita.value=u.anterior.value+(fase>=9?PASSO:T.MathUtils.clamp(rolo.x+.115-u.anterior.value,0,PASSO));

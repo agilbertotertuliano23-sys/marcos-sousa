@@ -20,7 +20,7 @@ function separaJanela(obj) {
   g.setIndex(ids);
 }
 
-export function criaSala(cena,glb,texturas,moveis) {
+export function criaSala(cena,glb,texturas,moveis,leve) {
   glb.traverse(o=>{
     if(!o.isMesh) return;
     const nome=PECAS.find(n=>o.name.startsWith(n));
@@ -30,12 +30,14 @@ export function criaSala(cena,glb,texturas,moveis) {
       side:nome==='Persiana'?T.DoubleSide:T.FrontSide});
   });
   cena.add(glb);
-  const tinta=criaTinta(cena), sombra=contatos(cena);
+  const tinta=criaTinta(cena,leve), sombra=contatos(cena);
   const abre=estrutura(cena,texturas.Carvalho);
-  criaMoveis(cena,moveis,sombra.poe);
   const b=new Builder();
-  estar(b,sombra.poe);
-  oficina(cena,tinta,b,sombra.poe);
+  if(moveis){
+    criaMoveis(cena,moveis,sombra.poe);
+    estar(b,sombra.poe);
+  }
+  oficina(cena,tinta,b,sombra.poe,!moveis);
   const materiais=new T.MeshStandardMaterial({vertexColors:true,roughness:.66});
   materiais.onBeforeCompile=s=>{
     s.vertexShader='varying vec3 ponto;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nponto=position;');

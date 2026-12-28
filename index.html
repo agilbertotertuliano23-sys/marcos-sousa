@@ -6,9 +6,9 @@
 <title>Marcos Pintura | Pintura de casas, escritórios e hotéis</title>
 <meta name="description" content="Pintura de casas, escritórios e hotéis. Conte o que você quer pintar e peça um orçamento.">
 <meta name="theme-color" content="#1780a1">
+<link rel="preload" as="image" fetchpriority="high" href="assets/hero/capa-v6.webp" media="(min-width: 901px), (orientation: landscape)"><link rel="preload" as="image" fetchpriority="high" href="assets/hero/capa-cel-v6.webp" media="(max-width: 900px) and (orientation: portrait)">
 <link rel="preload" as="font" type="font/woff2" href="assets/fontes/sen.woff2" crossorigin>
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/topo.css"><link rel="stylesheet" href="css/hero.css"><link rel="stylesheet" href="css/secoes.css"><link rel="stylesheet" href="css/carrossel.css"><link rel="stylesheet" href="css/rodape.css">
-<link rel="preload" as="image" href="assets/hero/capa-v5.webp" media="(min-width: 901px), (orientation: landscape)"><link rel="preload" as="image" href="assets/hero/capa-cel-v5.webp" media="(max-width: 900px) and (orientation: portrait)">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/topo.css"><link rel="stylesheet" href="css/hero.css?v=6"><link rel="stylesheet" href="css/secoes.css"><link rel="stylesheet" href="css/carrossel.css"><link rel="stylesheet" href="css/rodape.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -21,16 +21,16 @@
   </ul>
   <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
   <nav id="menu" class="menu" aria-label="Principal" hidden>
-    <a href="#inicio">Início</a><a class="so-grande" href="modelo.html">Pintar em 3D</a><a href="modelo.html?vista=maquete">Maquete</a><a href="#servicos">O que fazemos</a><a href="#sobre">Sobre</a><a href="#alguns-servicos">Alguns serviços</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
+    <a href="#inicio">Início</a><a href="modelo.html">Pintar em 3D</a><a href="modelo.html?vista=maquete">Maquete</a><a href="#servicos">O que fazemos</a><a href="#sobre">Sobre</a><a href="#alguns-servicos">Alguns serviços</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
   </nav>
 </header>
 
 <main id="conteudo">
 <section class="hero" id="inicio" aria-label="Apresentação">
   <div class="hero__palco" id="palco-hero">
-    <picture><source media="(max-width: 900px) and (orientation: portrait)" srcset="assets/hero/capa-cel-v5.webp" width="720" height="640"><img src="assets/hero/capa-v5.webp" width="1600" height="800" alt="Marcos de boné branco passando tinta azul-petróleo com o rolo ao lado da janela com persiana de bambu" fetchpriority="high"></picture>
-    <video muted autoplay loop playsinline disablepictureinpicture preload="auto" tabindex="-1" aria-hidden="true"><source media="(max-width: 900px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)" src="assets/hero/pintando-cel-v5.mp4" type="video/mp4"><source media="(prefers-reduced-motion: no-preference)" src="assets/hero/pintando-v5.mp4" type="video/mp4"></video>
-    <canvas tabindex="0" role="img" aria-label="Cena 3D do pintor trabalhando. Arraste ou use as setas do teclado para girar."></canvas>
+    <picture><source media="(max-width: 900px) and (orientation: portrait)" srcset="assets/hero/capa-cel-v6.webp" width="648" height="576"><img src="assets/hero/capa-v6.webp" width="1600" height="800" alt="Marcos de boné branco passando tinta azul-petróleo com o rolo ao lado da janela com persiana de bambu" fetchpriority="high"></picture>
+    <video muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true" data-celular="assets/hero/pintando-cel-v6.mp4" data-amplo="assets/hero/pintando-v6.mp4"></video>
+    <canvas tabindex="-1" role="img" aria-label="Cena 3D do pintor trabalhando. Arraste ou use as setas do teclado para girar."></canvas>
   </div>
   <div class="hero__texto" aria-live="polite">
     <h1><span>Nós pintamos</span> <strong data-hero="titulo">a sua casa</strong></h1>
@@ -42,7 +42,7 @@
     <button type="button" data-hero-passo="-1" aria-label="Ambiente anterior"><svg aria-hidden="true"><use href="#i-volta"/></svg></button><button type="button" data-hero-passo="1" aria-label="Próximo ambiente"><svg aria-hidden="true"><use href="#i-vai"/></svg></button>
   </div>
   <div class="hero__zoom" data-hero-zoom hidden><button type="button" aria-label="Aproximar">+</button><button type="button" aria-label="Afastar">&minus;</button></div>
-  <button class="hero__dica" type="button" data-hero-dica hidden disabled>Arraste para girar</button>
+  <button class="hero__dica" aria-live="polite" type="button" data-hero-dica hidden disabled>Arraste para girar</button>
   <button class="hero__pausa" type="button" data-hero-pausa aria-label="Pausar a animação" hidden><i></i></button>
 </section>
 
@@ -61,18 +61,18 @@
     <p>Uma boa pintura começa antes da tinta. Primeiro vem a parede: lixar, corrigir furos e trincas, passar o selador. Depois, as demãos, com o tempo de secagem respeitado entre uma e outra. No fim, o ambiente volta limpo para você usar.</p>
     <a class="seta" href="#contato" data-zap="Olá, Marcos! Quero saber mais sobre o seu trabalho.">Conversar com o Marcos <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
   </div>
-  <img src="assets/fotos/sobre.webp" width="1240" height="1050" loading="lazy" alt="Rolo com tinta azul subindo por uma parede branca">
+  <img src="assets/fotos/sobre.webp" width="1240" height="1050" loading="lazy" decoding="async" fetchpriority="low" alt="Rolo com tinta azul subindo por uma parede branca">
 </section>
 
 <section class="carrossel" id="alguns-servicos" aria-labelledby="titulo-carrossel">
   <h2 id="titulo-carrossel">Alguns serviços</h2>
   <ul class="carrossel__palco" tabindex="0" aria-label="Serviços. Use as setas do teclado para trocar.">
-    <li><img src="assets/fotos/servico-paredes.webp" width="1200" height="974" loading="lazy" draggable="false" alt="Marcos de boné branco passando tinta terracota no alto da parede com o rolo"><div><h3>Pintura de paredes</h3><p>Cor lisa, coberta por igual, do rodapé ao teto.</p></div></li>
-    <li><img src="assets/fotos/cores.webp" width="1000" height="812" loading="lazy" draggable="false" alt="Três faixas de tinta, verde, vermelha e laranja, cada uma com seu rolo"><div><h3>Escolha da cor</h3><p>Você escolhe o tom, e a parede recebe a cor por igual.</p></div></li>
-    <li><img src="assets/fotos/servico-escritorio.webp" width="1200" height="974" loading="lazy" draggable="false" alt="Marcos pintando a parede de uma sala de azul-ardósia, ao lado de uma mesa de trabalho"><div><h3>Escritórios e lojas</h3><p>Serviço dividido por ambiente, nas cores da sua marca.</p></div></li>
-    <li><img src="assets/fotos/rolo.webp" width="1000" height="812" loading="lazy" draggable="false" alt="Rolo branco de cabo vermelho encostado em parede clara"><div><h3>Preparo da parede</h3><p>Lixar, corrigir furos e trincas e passar o selador.</p></div></li>
-    <li><img src="assets/fotos/servico-acabamento.webp" width="1200" height="974" loading="lazy" draggable="false" alt="Rolo com tinta verde-oliva deixando a borda da faixa na parede"><div><h3>Demãos e acabamento</h3><p>Tempo de secagem respeitado entre uma demão e outra.</p></div></li>
-    <li><img src="assets/fotos/latas.webp" width="1000" height="812" loading="lazy" draggable="false" alt="Latas de tinta abertas em várias cores, vistas de cima"><div><h3>Casas, hotéis e pousadas</h3><p>Quartos, corredores, fachada e áreas comuns.</p></div></li>
+    <li><img src="assets/fotos/servico-paredes.webp" width="1200" height="974" loading="lazy" decoding="async" fetchpriority="low" draggable="false" alt="Marcos de boné branco passando tinta terracota no alto da parede com o rolo"><div><h3>Pintura de paredes</h3><p>Cor lisa, coberta por igual, do rodapé ao teto.</p></div></li>
+    <li><img src="assets/fotos/cores.webp" width="1000" height="812" loading="lazy" decoding="async" fetchpriority="low" draggable="false" alt="Três faixas de tinta, verde, vermelha e laranja, cada uma com seu rolo"><div><h3>Escolha da cor</h3><p>Você escolhe o tom, e a parede recebe a cor por igual.</p></div></li>
+    <li><img src="assets/fotos/servico-escritorio.webp" width="1200" height="974" loading="lazy" decoding="async" fetchpriority="low" draggable="false" alt="Marcos pintando a parede de uma sala de azul-ardósia, ao lado de uma mesa de trabalho"><div><h3>Escritórios e lojas</h3><p>Serviço dividido por ambiente, nas cores da sua marca.</p></div></li>
+    <li><img src="assets/fotos/rolo.webp" width="1000" height="812" loading="lazy" decoding="async" fetchpriority="low" draggable="false" alt="Rolo branco de cabo vermelho encostado em parede clara"><div><h3>Preparo da parede</h3><p>Lixar, corrigir furos e trincas e passar o selador.</p></div></li>
+    <li><img src="assets/fotos/servico-acabamento.webp" width="1200" height="974" loading="lazy" decoding="async" fetchpriority="low" draggable="false" alt="Rolo com tinta verde-oliva deixando a borda da faixa na parede"><div><h3>Demãos e acabamento</h3><p>Tempo de secagem respeitado entre uma demão e outra.</p></div></li>
+    <li><img src="assets/fotos/latas.webp" width="1000" height="812" loading="lazy" decoding="async" fetchpriority="low" draggable="false" alt="Latas de tinta abertas em várias cores, vistas de cima"><div><h3>Casas, hotéis e pousadas</h3><p>Quartos, corredores, fachada e áreas comuns.</p></div></li>
   </ul>
   <div class="carrossel__comando" hidden>
     <div class="carrossel__pontos"></div>
@@ -84,7 +84,7 @@
 </section>
 
 <section class="faixa">
-  <img src="assets/fotos/faixa.webp" width="1920" height="760" loading="lazy" alt="">
+  <img src="assets/fotos/faixa.webp" width="1920" height="760" loading="lazy" decoding="async" fetchpriority="low" alt="">
   <div><h2>Vamos pintar o seu espaço?</h2><p>Conte quais ambientes você quer pintar, o tamanho aproximado e a cor que imagina. Com isso já dá para começar o orçamento.</p><a class="botao botao--vermelho" href="#contato" data-zap="Olá, Marcos! Quero pintar o meu espaço.">Falar agora</a></div>
 </section>
 
@@ -125,7 +125,7 @@
   <symbol id="i-predio" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M14 58V14h36v44M20 14V7h24v7M6 58h52M26 58V46h12v12"/><path d="M22 22h5v5h-5zM37 22h5v5h-5zM22 34h5v5h-5zM37 34h5v5h-5z"/></g></symbol>
   <symbol id="i-hotel" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 58V6h30v52M36 24h22v34M3 58h58M16 58V47h10v11M44 58V48h7v10"/><path d="M14 14h4v5h-4zM25 14h4v5h-4zM14 25h4v5h-4zM25 25h4v5h-4zM14 36h4v5h-4zM25 36h4v5h-4zM43 32h3v4h-3zM50 32h3v4h-3zM43 40h3v3h-3zM50 40h3v3h-3z"/></g></symbol>
 </defs></svg>
-<script src="js/dados.js" defer></script><script src="js/site.js" defer></script><script src="js/carrossel.js" defer></script><script src="js/hero.js" defer></script><script src="js/abertura.js" defer></script>
+<script src="js/dados.js" defer></script><script src="js/site.js" defer></script><script src="js/carrossel.js" defer></script><script src="js/hero.js" defer></script><script src="js/abertura.js?v=6" defer></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 </body>
 </html>

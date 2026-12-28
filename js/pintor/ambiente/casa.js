@@ -57,12 +57,15 @@ export function contatos(cena) {
 
 export function estrutura(cena,mapa) {
   assoalho(cena,mapa);
+  protecao(cena);
   const solido=new Builder(), portal=new Builder(), limite=new Builder(), aros=new Builder();
   const creme='#d6c4a6', madeira='#905d39', tinta='#245053', borda='#eddec0';
   // A parede de trabalho ocupa o vão esquerdo. O vão central liga à oficina.
   limite.box(2.36,2.75,.114,1.18,1.375,-.058,'#b2a487');
   limite.box(2.36,.11,.037,1.18,.055,.018,borda);
   limite.box(2.36,.018,.046,1.18,.105,.023,'#faf0d4');
+  limite.box(2.34,.026,.002,1.18,.103,.048,'#397599');
+  limite.box(2.34,.002,.048,1.18,.115,.024,'#5391b4');
   portal.box(1.50,2.75,.115,4.25,1.375,-.058,creme);
   portal.box(1.50,.112,.033,4.25,.056,.016,borda);
   portal.box(1.14,.53,.115,2.93,2.485,-.058,creme);
@@ -106,6 +109,27 @@ export function estrutura(cena,mapa) {
     apoio.visible=corte&&!oficina;
     fora.visible=corte;
   };
+}
+
+// Lona de algodão com dobras junto às bordas. O centro fica esticado sob as botas.
+function protecao(cena) {
+  const g=new T.PlaneGeometry(2.42,1.43,72,34).rotateX(-Math.PI/2);
+  const p=g.attributes.position, cores=[], cor=new T.Color('#cbbba1');
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i), z=p.getZ(i);
+    const borda=T.MathUtils.smoothstep(Math.abs(z),.43,.72)+T.MathUtils.smoothstep(Math.abs(x),1.075,1.21);
+    const dobra=Math.sin(28*x+3*z)*Math.cos(11*z)+.6*Math.sin(14*x-24*z);
+    const vinco=Math.exp(-Math.abs(z-.57-.019*Math.cos(x*13))*61);
+    const y=.001+.004*borda*(1.7+dobra)+.021*vinco;
+    p.setXYZ(i,x+.01*borda*Math.sin(z*13),y,z+.009*borda*Math.sin(x*11));
+    const tom=(Math.abs(z)>.674||Math.abs(x)>1.161?.72:1)*(.95+.035*dobra-.18*vinco);
+    cores.push(cor.r*tom,cor.g*tom,cor.b*tom);
+  }
+  g.setAttribute('color',new T.Float32BufferAttribute(cores,3));
+  g.computeVertexNormals();
+  const lona=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:1,side:T.DoubleSide}));
+  lona.position.set(1.248,0,.772); lona.name='Lona de proteção'; lona.receiveShadow=true;
+  cena.add(lona);
 }
 
 // Oclusão sob a madeira da maquete. Desaparece na câmera interna.

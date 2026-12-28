@@ -76,7 +76,8 @@ export function montaMarcos({ modelo, imagens }, tinta) {
       baixa = T.MathUtils.clamp((olhos[0].rotation.x + olhos[1].rotation.x) * .6, -.12, .16);
     },
     pisca(segundos) {
-      const t = (segundos + 1.9) % 3.4, v = Math.max(baixa, t < .17 ? Math.sin(Math.PI * t / .17) : -1);
+      const t = segundos % 6, dt = Math.min(Math.abs(t-1.57),Math.abs(t-4.85));
+      const v = Math.max(baixa, 1-T.MathUtils.smoothstep(dt, .009, .098));
       for (const o of fecham) for (const n of ['eyeBlink_L', 'eyeBlink_R']) o.morphTargetInfluences[o.morphTargetDictionary[n]] = v;
     }
   };
